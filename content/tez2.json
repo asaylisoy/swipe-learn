@@ -3,7 +3,7 @@
   "sprache": "de",
   "quelle": "LERNKARTEN_GESPRAECH_2026-12-03.md",
   "stand": "2026-11-30",
-  "anzahl": 88,
+  "anzahl": 109,
   "karten": [
     {
       "id": "tez-107",
@@ -627,7 +627,155 @@
       "kategorie": "Zeitplan",
       "typ": "Fakt",
       "frage": "Was sind die nächsten Schritte?",
-      "antwort": "F1 Genom (ca. 1 Woche) → F3 Level-Report + Batch-Schnittstelle (ca. 1 Woche) → F4 Python: LLM-Client und Tests des Judges (1–2 Wochen) → F5 EA-Läufe V0/V2/V3 (ca. 2 Wochen, exklusiver Server) → F6 Studienlevel (6–8 Wellen), Pilot, Nutzerstudie (2–3 Wochen) → F7 Auswertung und Schreiben (Schreiben parallel ab F4)."
+      "antwort": "Zuerst ein kleiner LLM-Test („Spike\", 2–3 Tage): für 3–5 Level einen Textreport aus den Bot-Protokollen, lokal und auf dem Server je 3-mal eine Note 0–100 mit Begründung holen. → F1 Genom mit Sensitivitätsmessung (ca. 1 Woche) → F3 Level-Report + Batch-Schnittstelle (ca. 1 Woche) → F4 Python: LLM-Client und Tests des Judges (1–2 Wochen) → F5 EA-Läufe V0/V2/V3 (ca. 2 Wochen, exklusiver Server) → F6 Studienlevel (6–8 Wellen), Pilot, Nutzerstudie (2–3 Wochen) → F7 Auswertung und Schreiben (Schreiben parallel ab F4)."
+    },
+    {
+      "id": "tez-195",
+      "kategorie": "Zeitplan",
+      "typ": "Begründung",
+      "frage": "Warum zuerst ein kleiner LLM-Test vor Genom und Report?",
+      "antwort": "Er prüft früh das größte Risiko der Arbeit: Kann ein kleines Modell Level überhaupt sinnvoll unterscheiden, und gibt es bei gleicher Eingabe ähnliche Noten? Die Bot-Protokolle gibt es schon, also ist der Test billig. Das Ergebnis fließt in das Format des Level-Reports ein."
+    },
+    {
+      "id": "tez-196",
+      "kategorie": "Zeitplan",
+      "typ": "Fakt",
+      "frage": "Ist das Format des Level-Reports schon festgelegt?",
+      "antwort": "Teilweise. Fest sind die drei Teile (Level-Fakten, Spielverlauf der Bots pro Welle, Ziel + Rubrik) und die Regel „nur Fakten, keine fertigen Qualitätswerte\". Offen sind die genauen Felder, die Textvorlage und die Länge; das wird in F3 nach dem Spike entschieden."
+    },
+    {
+      "id": "tez-197",
+      "kategorie": "Zeitplan",
+      "typ": "Praxis",
+      "frage": "Lokales Ollama oder Lehrstuhl-Server, wofür?",
+      "antwort": "Lokal (MacBook M4, 16 GB, Modelle bis ca. 9B) zum Programmieren und Testen der Leitungen: schnell, ohne Netz. Server (27B-Modell) zum Prüfen der Bewertungsqualität, denn ein kleines lokales Modell bewertet vielleicht schlecht, ohne dass die Methode schlecht ist. Der Betreuer hat gesagt: den Server jetzt zum Experimentieren und Debuggen nutzen."
+    },
+    {
+      "id": "tez-198",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begriff",
+      "frage": "Was legt der Terrain-Designer fest, und wie wirkt das aufs Spiel?",
+      "antwort": "Höhen, Bodentyp (Gras / Wasser / Fels), Wald und den Bergring. Die Wirkung ist **indirekt**: Auf Wasser und Fels gibt es weder Wege noch Bauplätze, auf Waldzellen keine Bauplätze. Die Höhe selbst hat keine Spielwirkung (kein Reichweitenbonus auf Hügeln). Alle Mengen sind Anteile (Dichten)."
+    },
+    {
+      "id": "tez-199",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begriff",
+      "frage": "Was legt der Road-Designer fest, und wie arbeitet er?",
+      "antwort": "Spawn (Höhle links), Burg (rechts) und den Weggraphen. Hauptweg = billigster Weg über 3 Zwischenpunkte (Täler und flaches Land sind billig, Wald etwas teurer, Rauschen sorgt für Kurven). Dazu 1–3 Verzweigungen: **Diamond** (Nebenweg trennt sich und kommt zurück) oder **Fork** (Nebenweg läuft allein zur Burg, nur als letzte Verzweigung). Wege berühren sich nur an Trenn- und Zusammenführungspunkten. Wirkung: **sehr groß** (Gegner verteilen sich gleichmäßig auf alle Routen, Zusammenführungen sind Engpässe, Weglänge = Zeit in Reichweite)."
+    },
+    {
+      "id": "tez-200",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begriff",
+      "frage": "Was legt der Slot-Designer fest, und wie wählt er die Plätze?",
+      "antwort": "Die festen Bauplätze. Kandidaten = freie Graszellen direkt neben dem Weg. Jeder Kandidat bekommt eine Punktzahl = wie viel Weg in Reichweite liegt (Zellen nahe Kreuzungen zählen extra), mal etwas Zufall. Dann gierig die besten, mindestens 2 Zellen Abstand; Anzahl = Dichte × Wegzellen, mindestens 8. Wirkung: **groß**, bei den Bots fehlten oft Bauplätze, nicht Gold."
+    },
+    {
+      "id": "tez-201",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begriff",
+      "frage": "Was legt der Economy-Designer fest?",
+      "antwort": "Nur zwei Zahlen: das Startgold (heute 2–3,5 Bogenschützen ≈ 70–122 Gold) und die Obergrenze des Bonus fürs frühe Rufen (10–25). Es gibt keinen Wellenbonus; Einnahmen = Kills + frühes Rufen. Turmpreise, Kill-Belohnungen (schnell 5, gepanzert 10) und die Bonusformel sind feste Regeln."
+    },
+    {
+      "id": "tez-202",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begriff",
+      "frage": "Was legt der Wave-Designer fest, und wie arbeitet er?",
+      "antwort": "Die Wellenliste: pro Welle eine Pause davor und Gruppen (Typ, Anzahl, Abstand, Verzögerung), alles in ganzen Ticks. Heute 8 Wellen: schnelle Gegner = (fast_base + fast_growth × Welle) ± 20 %, gepanzerte ab Welle 2 mit armored_growth × Welle; schnelle kommen alle 0,6–0,9 s, gepanzerte alle 1,1–1,6 s; erste Pause 8–12 s, danach 10–16 s. Wirkung: **sehr groß** (Schwierigkeitskurve, Tempo, welcher Turmtyp gebraucht wird)."
+    },
+    {
+      "id": "tez-203",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begründung",
+      "frage": "Nach welchem Kriterium wird ein Parameter ein Gen?",
+      "antwort": "Er muss etwas am Level festlegen **und** das Spielen verändern (Bot-Ergebnisse, Entscheidungen des Spielers). Reine Optik (Hügelhöhe, Berghöhe) und technische Werte (Mindestabstände, Messradius) sind keine Gene. Der Zufall innerhalb einer Regel (genaue Hügellage, ±20 % pro Welle) gehört zum Seed, nicht zum Genom."
+    },
+    {
+      "id": "tez-204",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begründung",
+      "frage": "Warum lieber wenige, wirksame Gene als viele?",
+      "antwort": "Das EA-Budget ist klein (5+5, 25 Generationen ≈ 130 Bewertungen pro Lauf). In einem Raum mit 17 Dimensionen sind 130 Punkte sehr wenig; Gene ohne Wirkung verlangsamen die Suche nur."
+    },
+    {
+      "id": "tez-205",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Praxis",
+      "frage": "Wie entscheidest du, welche Gene bleiben?",
+      "antwort": "Mit einer Sensitivitätsmessung am Anfang von F1: jedes Gen einzeln von min auf max stellen (die anderen in der Mitte), auf mehreren Seeds die drei Bots spielen lassen und schauen, wie stark sich Siegquote und übrige Leben ändern. Gene ohne Wirkung fliegen raus. Erst messen, dann entscheiden."
+    },
+    {
+      "id": "tez-206",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begründung",
+      "frage": "Warum soll die Topologie ein direktes Gen sein und keine Wahrscheinlichkeit?",
+      "antwort": "Heute wird die Topologie mit Wahrscheinlichkeiten gezogen. Der EA soll aber festlegen können, wie viele Verzweigungen ein Level hat (z. B. „2 Verzweigungen, die letzte ist ein Fork\"), statt es dem Zufall zu überlassen."
+    },
+    {
+      "id": "tez-207",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Fakt",
+      "frage": "Welche neuen Gen-Kandidaten gibt es (heute im Code fest)?",
+      "antwort": "**Gegnerdichte (`spacing`):** Abstand zwischen zwei Gegnern einer Gruppe. **Wellenkurve (`curve`):** heute wächst jede Welle nur linear; ein Gen könnte Spannung und Entlastung erzeugen (z. B. harte Welle, dann Verschnaufpause). **Anzahl Zwischenpunkte (`waypoints`):** Weglänge. Alles noch nicht entschieden, erst messen."
+    },
+    {
+      "id": "tez-208",
+      "kategorie": "Designer-Agenten im Detail (Grundlage für die Gene)",
+      "typ": "Begründung",
+      "frage": "Wie hängt die Gegnerdichte mit dem Bomben-Problem zusammen?",
+      "antwort": "Schnelle Gegner kommen alle 0,6–0,9 s mit 1,6 Zellen/s, also ca. 1–1,4 Zellen Abstand; der Bombenradius ist 1 Zelle, die Bombe trifft also fast nie zwei Gegner. Wäre die Dichte ein Gen, könnte der EA Level mit dichten Wellen erzeugen, in denen die Bombe sich lohnt, **ohne die Spielregeln zu ändern**, und es gäbe eine Strategie mehr.",
+      "merksatz": "Nicht die Bombe ist schwach, die Gegner stehen zu weit auseinander."
+    },
+    {
+      "id": "tez-209",
+      "kategorie": "Server-Verbindung und Automatisierung",
+      "typ": "Begriff",
+      "frage": "Muss man sich mit dem Server „verbinden\" und die Verbindung wieder trennen?",
+      "antwort": "Nein. Es gibt keine dauerhafte Verbindung wie bei SSH. Jede Anfrage ist ein einzelner HTTP-Request: Python schickt Modell, Prompt und Einstellungen, der Server antwortet, fertig, wie beim Aufruf einer Webseite. Die Zugangsdaten gehen bei jeder Anfrage mit. Falls VPN nötig ist, muss es während eines Laufs an bleiben."
+    },
+    {
+      "id": "tez-210",
+      "kategorie": "Server-Verbindung und Automatisierung",
+      "typ": "Begriff",
+      "frage": "Erinnert sich das LLM an frühere Anfragen?",
+      "antwort": "Nein, es ist zustandslos. Jede Anfrage muss den ganzen Report und die Anweisungen enthalten. Das ist gut: Jedes Level wird unabhängig bewertet. Für einen Paarvergleich müssen beide Level in denselben Prompt."
+    },
+    {
+      "id": "tez-211",
+      "kategorie": "Server-Verbindung und Automatisierung",
+      "typ": "Fakt",
+      "frage": "Wie lange bleibt ein Modell im Grafikspeicher?",
+      "antwort": "Ollama hält es nach der letzten Anfrage eine Weile (standardmäßig ca. 5 Minuten), dann wird es entladen und die nächste Anfrage ist wieder langsam. Mit der Einstellung `keep_alive` in der Anfrage lässt sich das verlängern."
+    },
+    {
+      "id": "tez-212",
+      "kategorie": "Server-Verbindung und Automatisierung",
+      "typ": "Begriff",
+      "frage": "Wird das LLM bei dir trainiert?",
+      "antwort": "Nein. Die Gewichte des LLM ändern sich nie; es wird nur befragt. Was „lernt\", ist der EA: Er findet heraus, welche Genome gute Level ergeben."
+    },
+    {
+      "id": "tez-213",
+      "kategorie": "Server-Verbindung und Automatisierung",
+      "typ": "Fakt",
+      "frage": "Wie viele LLM-Aufrufe braucht jede Bedingung?",
+      "antwort": "V0: keine. V3: einer (die Funktion schreiben lassen, bei Fehlern ein paar Wiederholungen). V2: ein Aufruf pro neuem Level × Wiederholungen, z. B. ca. 130 × 3 ≈ 400 pro Lauf, bei 5 Läufen ca. 2000. Alles automatisch per Python-Skript."
+    },
+    {
+      "id": "tez-214",
+      "kategorie": "Server-Verbindung und Automatisierung",
+      "typ": "Praxis",
+      "frage": "Wie läuft ein automatischer EA-Lauf technisch ab?",
+      "antwort": "Ein Python-Skript (z. B. `run_ea.py --condition V2 --run 1`): (1) der EA erzeugt neue Genome, (2) Godot wird headless **einmal pro Generation** gestartet und liefert für alle Level die Reports als JSON, (3) V2 schickt jeden Report per HTTP an das LLM und liest die Note aus, V3 ruft die geschriebene Funktion auf, (4) Selektion und Mutation, (5) alles wird protokolliert (Genom, Report, Prompt, Antwort, Note, Dauer), mit einem Speicherpunkt nach jeder Generation, damit ein abgebrochener Lauf weitermachen kann. Läufe laufen stundenlang im Hintergrund."
+    },
+    {
+      "id": "tez-215",
+      "kategorie": "Server-Verbindung und Automatisierung",
+      "typ": "Begründung",
+      "frage": "Warum Godot einmal pro Generation statt einmal pro Level starten?",
+      "antwort": "Jeder Godot-Start kostet Zeit. Eine Batch-Schnittstelle, die mehrere Genome auf einmal verarbeitet, spart diesen Overhead."
     }
   ]
 }
