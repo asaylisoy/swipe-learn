@@ -15,7 +15,7 @@
 :root{
   --bg:#0e0f13; --card:#171920; --card2:#1f222b; --line:#2a2e3a;
   --tx:#e9ebf1; --mut:#9aa0b0; --acc:#7c9cff; --ok:#4fd18b; --warn:#ffb454;
-  --job:#7c9cff; --alt:#ffd166; --tez:#a3e635; --arch:#c58cff; --cyber:#4fd1c5; --code:#ff8fa3;
+  --job:#7c9cff; --alt:#ffd166; --tez:#6b7280; --tez2:#a3e635; --arch:#c58cff; --cyber:#4fd1c5; --code:#ff8fa3;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,6 +36,7 @@ header{padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:var(--bg
 .tab.on[data-s=job]{background:var(--job)}
 .tab.on[data-s=alt]{background:var(--alt)}
 .tab.on[data-s=tez]{background:var(--tez)}
+.tab.on[data-s=tez2]{background:var(--tez2)}
 .tab.on[data-s=arch]{background:var(--arch)}
 .tab.on[data-s=cyber]{background:var(--cyber)}
 .tab.on[data-s=code]{background:var(--code)}
@@ -149,7 +150,8 @@ textarea.mine{font-size:16px}
     <button class="tab" data-s="code">🧩 Kod Pratiği</button>
     <button class="tab" data-s="arch">🏗️ Yazılım & Mimari</button>
     <button class="tab" data-s="cyber">🛡️ Siber Güvenlik</button>
-    <button class="tab" data-s="tez">🎓 Tez</button>
+    <button class="tab" data-s="tez2">🎓 Tez · Güncel</button>
+    <button class="tab" data-s="tez">🗄️ Tez (eski plan)</button>
   </div>
   <div class="sub">
     <select id="topic"></select>
@@ -201,7 +203,7 @@ textarea.mine{font-size:16px}
 </script>
 <script>
 (function(){
-const SEC = {job:{n:"Werkstudent",c:"var(--job)"},alt:{n:"Mülakat Alt.",c:"var(--alt)"},tez:{n:"Tez",c:"var(--tez)"},code:{n:"Kod Pratiği",c:"var(--code)"},arch:{n:"Yazılım",c:"var(--arch)"},cyber:{n:"Siber",c:"var(--cyber)"}};
+const SEC = {job:{n:"Werkstudent",c:"var(--job)"},alt:{n:"Mülakat Alt.",c:"var(--alt)"},tez:{n:"Tez · eski",c:"var(--tez)"},tez2:{n:"Tez · Güncel",c:"var(--tez2)"},code:{n:"Kod Pratiği",c:"var(--code)"},arch:{n:"Yazılım",c:"var(--arch)"},cyber:{n:"Siber",c:"var(--cyber)"}};
 function parse(raw){
   return raw.split(/^@@ /m).slice(1).map(function(block){
     const lines = block.split("\n");
@@ -316,7 +318,7 @@ function render(){
       + (c.SOL ? '<details class="sol"><summary>✅ Çözüm (Java)</summary><div><pre>'+esc(c.SOL)+'</pre></div></details>' : '')
       + (c.PY ? '<details class="py"><summary>🐍 Çözüm (Python)</summary><div><pre>'+esc(c.PY)+'</pre></div></details>' : '')
       + (c.EX ? '<div class="box ex"><b class="h">'+(c.s==="alt" ? "💡 Ne zaman · neden · gerçek hayat" : "🌍 Gerçek hayattan")+'</b>'+rich(c.EX)+'</div>' : '')
-      + (c.SAY ? '<div class="box say"><b class="h">'+(c.s==="tez" ? "🧠 Merksatz" : "🎤 Mülakatta böyle söyle")+'</b>'+rich(c.SAY)+'</div>' : '')
+      + (c.SAY ? '<div class="box say"><b class="h">'+(c.s==="tez" || c.s==="tez2" ? "🧠 Merksatz" : "🎤 Mülakatta böyle söyle")+'</b>'+rich(c.SAY)+'</div>' : '')
       + (c.s!=="code" ? '<details class="mynote"'+(notes[c.id]?' open':'')+'><summary>📝 Notum</summary><div><textarea class="mine" placeholder="Kendi cümlelerinle not al, AI\'dan öğrendiklerini ekle…">'+esc(notes[c.id]||"")+'</textarea><span class="sy">'+esc(syncTxt)+'</span></div></details>' : '')
       + '</div>'
       + '<div class="act"><button class="r '+(st.rev[c.id]?"on":"")+'">↻ Tekrar</button><button class="k '+(st.known[c.id]?"on":"")+'">✓ Biliyorum</button></div>'

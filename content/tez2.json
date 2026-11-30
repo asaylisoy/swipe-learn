@@ -1,0 +1,633 @@
+{
+  "section": "Tez · Güncel",
+  "sprache": "de",
+  "quelle": "LERNKARTEN_GESPRAECH_2026-12-03.md",
+  "stand": "2026-11-30",
+  "anzahl": 88,
+  "karten": [
+    {
+      "id": "tez-107",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begriff",
+      "frage": "Worum geht es in deiner Bachelorarbeit in einem Satz?",
+      "antwort": "Um die **Bewertung** prozedural generierter Level: Ich untersuche, ob ein LLM die Bewertung von Tower-Defense-Leveln in einem evolutionären Generator übernehmen kann, und prüfe das am Ende mit Menschen in einer Nutzerstudie.",
+      "merksatz": "Generieren ist leicht, Bewerten ist das Problem."
+    },
+    {
+      "id": "tez-108",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begründung",
+      "frage": "Was ist das Problem mit handgeschriebenen Fitnessfunktionen in der PCG?",
+      "antwort": "Sie bestehen aus Kriterien und Gewichten, die ein Mensch nach Gefühl wählt („Bauchgefühl\"), und mehrere Ziele werden meist einfach zu einer Zahl addiert (Skalarisierung). Ob diese Zahl wirklich „gute\" Level misst, wird selten geprüft.",
+      "merksatz": "Heuristik = Bauchgefühl in Formelform."
+    },
+    {
+      "id": "tez-109",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begriff",
+      "frage": "Welche drei Bedingungen vergleichst du?",
+      "antwort": "**V0:** zufälliges Genom, keine Bewertung (Baseline). **V2:** evolutionärer Algorithmus, Fitness = ein LLM bewertet jedes Level anhand eines Level-Reports mit 0–100 (LLM-as-a-Judge). **V3:** evolutionärer Algorithmus, Fitness = eine Python-Funktion, die das LLM **einmalig** aus den Zahlen des Reports schreibt.",
+      "merksatz": "V0 Zufall, V2 LLM urteilt, V3 LLM schreibt die Formel."
+    },
+    {
+      "id": "tez-110",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begründung",
+      "frage": "Warum gibt es V0?",
+      "antwort": "Ohne Baseline kann ich nicht zeigen, dass die LLM-Bewertung überhaupt etwas bringt. Wenn V2 und V3 nicht besser sind als zufällige Level, hat die Bewertung nichts verbessert."
+    },
+    {
+      "id": "tez-111",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begriff",
+      "frage": "Was ist der Unterschied zwischen V2 und V3?",
+      "antwort": "In V2 wird das LLM bei **jedem** Level im EA aufgerufen (viele Aufrufe, flexibel, aber langsam und evtl. schwankend). In V3 wird das LLM **nur einmal** aufgerufen, um eine Fitnessfunktion zu schreiben; danach läuft der EA ohne LLM (schnell, deterministisch, und die Funktion ist lesbar und prüfbar).",
+      "merksatz": "V2 = viele Urteile, V3 = eine Formel."
+    },
+    {
+      "id": "tez-112",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begriff",
+      "frage": "Wie lautet deine Forschungsfrage (Vorschlag)?",
+      "antwort": "Führt eine LLM-basierte Bewertung (direktes Urteil vs. generierte Fitnessfunktion) in einem evolutionären Levelgenerator zu Leveln, die Gelegenheitsspieler als unterhaltsamer bewerten als zufällig erzeugte Level? Nebenfrage: Wie gut stimmen die Urteile des LLM mit denen der Spieler überein?"
+    },
+    {
+      "id": "tez-113",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Fakt",
+      "frage": "Was ist das Ziel (Target), auf das die Level optimiert werden?",
+      "antwort": "Ein Level, das **Gelegenheitsspielern Spaß macht**: gewinnbar, aber mit echten Entscheidungen. Nur ein Ziel, damit die Nutzerstudie klein bleibt (Ziel × Bedingung würde sie aufblähen)."
+    },
+    {
+      "id": "tez-114",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begründung",
+      "frage": "Warum lässt du das LLM nicht auch die Level bauen (V1)?",
+      "antwort": "Der Kern der Arbeit ist die Bewertung. V2 und V3 lassen sich mit demselben Generator und EA sauber vergleichen; V1 bräuchte eine eigene Schnittstelle, und kleine Modelle sind bei räumlicher Erzeugung schwach. Der Betreuer hat geschrieben: In einer Bachelorarbeit kann man V1 im Zweifel weglassen, **wenn es genug andere Aspekte zu untersuchen gibt**."
+    },
+    {
+      "id": "tez-115",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Rückfrage",
+      "frage": "Welche Aspekte untersuchst du, damit die Arbeit ohne V1 genug Tiefe hat?",
+      "antwort": "(1) Vergleich V0/V2/V3 mit Menschen. (2) Konsistenz des Judges: gleiche Frage mehrmals, wie stark schwankt die Note? (3) Robustheit: bekommt ein absichtlich kaputtes Level eine niedrige Note? (4) Übereinstimmung LLM ↔ Spieler. (5) Was gewichtet die generierte Fitnessfunktion (V3), und unterscheidet sich das vom Bauchgefühl? (6) Kosten: Anzahl LLM-Aufrufe und Zeit, V2 vs. V3. Optional: Modellgröße."
+    },
+    {
+      "id": "tez-116",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Begründung",
+      "frage": "Warum nur ein Spiel (Tower Defense)?",
+      "antwort": "Ein Spiel gründlich ist besser als drei oberflächlich. Tower Defense eignet sich am besten für Bewertung: Schwierigkeit hängt von Entscheidungen ab, nicht von Reflexen, und Spiel und Bewertung nutzen dieselbe deterministische Simulation."
+    },
+    {
+      "id": "tez-117",
+      "kategorie": "Neuer Plan (Kern der Arbeit)",
+      "typ": "Fakt",
+      "frage": "Wie hat sich die Forschungsfrage seit dem Start verändert?",
+      "antwort": "Erst (Oktober): heterogene Spezialisten-Agenten mit kooperativer Koevolution vs. monolithischer NSGA-II. Beim Gespräch im November hat der Betreuer den Fokus auf die **Bewertung** gelenkt (heuristische Rewards = Bauchgefühl) und vorgeschlagen, ein LLM einzusetzen. Koevolution war „gut, aber zu schwer für vier Monate\". Die Infrastruktur (Sandbox, Blackboard, Simulation) wird weiterverwendet."
+    },
+    {
+      "id": "tez-118",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begriff",
+      "frage": "Wie sieht die Pipeline aus?",
+      "antwort": "Individuum (Genom + Seed) → Godot: fünf Designer bauen das Level → drei Bots spielen es in derselben Simulation → Level-Report (Fakten + Spielverlauf) → Bewertung (V2: LLM-Note, V3: LLM-geschriebene Funktion, V0: keine) → Python-EA wählt aus und mutiert → beste Level jedes Laufs → Nutzerstudie."
+    },
+    {
+      "id": "tez-119",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begriff",
+      "frage": "Was ist ein Individuum bei dir?",
+      "antwort": "Ein Paar **(Genom, Seed)**. Das Genom sind die Parameter aller fünf Designer (das „Rezept\"), der Seed ist der Zufall, der daraus die konkrete Karte zeichnet. Gleiches Genom + gleicher Seed = exakt dasselbe Level. Mutation ändert meist Gene; ein neuer Seed ist ein großer Sprung (ganz neue Karte) und daher selten.",
+      "merksatz": "Genom = Rezept, Seed = konkretes Gericht."
+    },
+    {
+      "id": "tez-120",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begründung",
+      "frage": "Warum evolvierst du Parameter statt das Level Zelle für Zelle?",
+      "antwort": "Die Designer erzeugen immer ein gültiges Level, die Spielbarkeit bleibt also erhalten. Und das Ergebnis ist erklärbar: Man kann sagen „der EA wählte mehr Wald und weniger Bauplätze\" statt einer unlesbaren Zellkarte."
+    },
+    {
+      "id": "tez-121",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begriff",
+      "frage": "Welche fünf Designer-Agenten gibt es, in welcher Reihenfolge?",
+      "antwort": "Terrain → Road → Slot → Economy → Wave. Terrain: Boden, Seen, Felsen, Wald, Bergring. Road: Spawn, Burg, verzweigte Wege. Slot: Bauplätze. Economy: Startgold, Bonus fürs frühe Rufen. Wave: Gegnertypen, Anzahl, Timing."
+    },
+    {
+      "id": "tez-122",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begriff",
+      "frage": "Was ist das Blackboard-Muster bei dir?",
+      "antwort": "Ein gemeinsames Datenobjekt (`LevelData`) enthält das ganze Level. Jeder Designer schreibt nur seine eigene Schicht und liest die anderen (Ownership-Regel). Feste Reihenfolge, spätere Agenten reagieren auf frühere. Alle Bedingungen nutzen denselben Generator, nur der Bewerter unterscheidet sich."
+    },
+    {
+      "id": "tez-123",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begründung",
+      "frage": "Warum ist der Bewerter vom Generator getrennt?",
+      "antwort": "Damit niemand „seine eigene Hausaufgabe benotet\" und damit V0, V2 und V3 exakt denselben Generator nutzen: Der einzige Unterschied zwischen den Bedingungen ist die Bewertung."
+    },
+    {
+      "id": "tez-124",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begriff",
+      "frage": "Was bedeutet „Spielbarkeit als Constraint, nicht als Ziel\"?",
+      "antwort": "Ein Level ist nur gültig, wenn der Planer-Bot es gewinnen kann. Das wird geprüft wie eine Regel (unspielbare Level fallen raus), aber nicht optimiert. Optimiert wird nur die Bewertung (Spaß für Gelegenheitsspieler)."
+    },
+    {
+      "id": "tez-125",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begründung",
+      "frage": "Warum ist Determinismus so wichtig?",
+      "antwort": "Gleicher Seed = gleiches Level und gleicher Spielverlauf. Nur so sind Bot-Ergebnisse reproduzierbar, der Planer kann Strategien vorab durchspielen, und der EA vergleicht Level fair. Getestet mit automatischen Tests (u. a. 1000 erzeugte Level). Nie den globalen Zufallsgenerator verwenden; jeder Designer hat seinen eigenen Zufallsstrom."
+    },
+    {
+      "id": "tez-126",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begründung",
+      "frage": "Warum keine Python-Kopie der Simulation?",
+      "antwort": "Zwei Kopien würden auseinanderdriften (das war das Problem beim Berg-Prototyp: Solver ≠ Spiel). Python ruft Godot headless über eine Batch-Schnittstelle auf, der Austausch läuft über JSON."
+    },
+    {
+      "id": "tez-127",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Fakt",
+      "frage": "Wie ist die Arbeit zwischen Godot und Python aufgeteilt?",
+      "antwort": "Godot: Designer, Simulation, Bots, Level-Report, headless Batch-CLI. Python: EA, LLM-Client, Bewerter, Logging, Analyse. Das Godot-Spiel lädt die ausgewählten Level für die Studie aus JSON."
+    },
+    {
+      "id": "tez-128",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begriff",
+      "frage": "Was ist der geplante EA?",
+      "antwort": "Ein (μ+λ)-EA, z. B. 5+5: 5 Eltern erzeugen 5 Kinder, die besten 5 aus allen 10 überleben. 20–30 Generationen, mehrere unabhängige Läufe. In die Studie kommt das beste Level jedes Laufs, nach einer vorher festgelegten Regel (kein Rosinenpicken)."
+    },
+    {
+      "id": "tez-129",
+      "kategorie": "System und Designentscheidungen",
+      "typ": "Begründung",
+      "frage": "Warum kein gleiches Bewertungsbudget, sondern Reporting?",
+      "antwort": "Die EA-Einstellungen sind in V2 und V3 gleich; die Anzahl der LLM-Aufrufe und die Laufzeit werden berichtet, statt eine starre Regel „gleich viele Bewertungen\" zu erzwingen."
+    },
+    {
+      "id": "tez-130",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Begriff",
+      "frage": "Was ist ein Gen bei dir, und woher kommen die Grenzen?",
+      "antwort": "Ein Parameter eines Designers, z. B. der Waldanteil. Heute zieht jeder Designer seine Werte zufällig aus festen Bereichen; diese Bereiche werden zu den [min, max]-Grenzen der Gene. V0 = zufälliges Genom aus genau diesen Bereichen = das heutige Verhalten."
+    },
+    {
+      "id": "tez-131",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Fakt",
+      "frage": "Welche Gene hat der Terrain-Designer und was bewirken sie?",
+      "antwort": "`water_share` (heute 0,06): Seen, Wege müssen ausweichen, keine Bauplätze. `rock_share` (0,03): Felshügel, ähnlich. `forest_share` (0,30): Wald blockiert Bauplätze, also weniger gute Plätze; Wege können durch Wald, aber teurer."
+    },
+    {
+      "id": "tez-132",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Fakt",
+      "frage": "Welche Gene hat der Road-Designer und was bewirken sie?",
+      "antwort": "Topologie (einfacher Weg / Fork / Diamond / Kombinationen; heute Wahrscheinlichkeiten, später evtl. ein Gen): Gegner verteilen sich auf Zweige, Türme müssen aufgeteilt werden, Zusammenführungen sind Engpässe. `wiggle` (3,0): wie stark sich der Weg windet, längerer Weg = mehr Zeit in Turmreichweite. `side_offset` (3–6 Zellen): wie weit ein Nebenzweig vom Hauptweg liegt, gibt es Plätze, die beide sehen? `max_detour` (2,6): wie viel länger ein Zweig sein darf."
+    },
+    {
+      "id": "tez-133",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Fakt",
+      "frage": "Welche Gene hat der Slot-Designer und was bewirken sie?",
+      "antwort": "`slots_per_road_cell` (0,14): Bauplätze pro Wegzelle, also eine Dichte, keine Anzahl; mehr Plätze = mehr Auswahl, eher leichter. `junction_bonus` (1,0): wie stark Plätze an Kreuzungen gebündelt werden (Engpasswert). `randomness` (0,3): wie zufällig statt optimal die Plätze gewählt werden, also ob es auch schlechte Plätze gibt."
+    },
+    {
+      "id": "tez-134",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Fakt",
+      "frage": "Welche Gene hat der Economy-Designer?",
+      "antwort": "Nur zwei: `start_gold` (heute 2–3,5 Bogenschützen = ca. 70–122 Gold): mit wie vielen Türmen man in die erste Welle geht. `early_bonus_max` (10–25 Gold): Belohnung fürs frühe Rufen der nächsten Welle, also eine Risiko-Entscheidung."
+    },
+    {
+      "id": "tez-135",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Fakt",
+      "frage": "Welche Gene hat der Wave-Designer?",
+      "antwort": "`fast_base` (5): schnelle Gegner in Welle 1. `fast_growth` (2,0): wie viele pro Welle dazukommen (Steigung der Schwierigkeitskurve). `armored_growth` (1,3): Zuwachs gepanzerter Gegner (wann braucht man Magier?). Erste Pause (8–12 s): Bauzeit vor Welle 1. Pause zwischen Wellen (10–16 s): Tempo. Die Wellenzahl bleibt für die Studie fest (6–8)."
+    },
+    {
+      "id": "tez-136",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Fakt",
+      "frage": "Wie viele Gene sind es genau?",
+      "antwort": "Kandidaten: 15–17 (Terrain 3, Road 3–4, Slot 3, Economy 2, Wave 5). Die endgültige Liste wird im nächsten Schritt (Genom) festgelegt, ein paar lassen sich zusammenfassen (z. B. Topologie als ein Gen, zwei Pausen als ein „Tempo\"-Gen). Gegenüber dem Betreuer: „ca. 15\"."
+    },
+    {
+      "id": "tez-137",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Begründung",
+      "frage": "Warum sind Turmpreise, Schaden und Gegnerleben NICHT im Genom?",
+      "antwort": "Das sind Spielregeln (GameRules), gleich in jedem Level, damit der Spieler sie lernen kann. Und wenn der EA die Regeln ändern dürfte, würde er Abkürzungen finden (z. B. Türme einfach stärker machen) statt bessere Level. Der EA verändert das Level, nicht das Spiel.",
+      "merksatz": "Das Level evolviert, das Spiel bleibt."
+    },
+    {
+      "id": "tez-138",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Begründung",
+      "frage": "Warum hängen die Gene voneinander ab, und warum ist das ein Argument für das LLM?",
+      "antwort": "Es gibt Konflikte: viele Gegner + wenig Startgold = schwer; wenige Bauplätze = weniger Auswahl; viele Zweige = Kreuzungsplätze werden wertvoll. Diese Wechselwirkungen in eine handgeschriebene Formel zu gießen ist genau das „Bauchgefühl\"-Problem; das LLM soll sie aus dem Spielverlauf beurteilen."
+    },
+    {
+      "id": "tez-139",
+      "kategorie": "Gene (Frage des Betreuers: „Was beeinflussen die 15 Gene?\")",
+      "typ": "Begründung",
+      "frage": "Warum Dichten statt Anzahlen als Parameter?",
+      "antwort": "Dichten bleiben sinnvoll, wenn sich Kartengröße oder Weglänge ändern (z. B. Bauplätze pro Wegzelle statt „10 Bauplätze\"). Lehre aus dem Berg-Prototyp: Eine feste Anzahl machte größere Karten leichter."
+    },
+    {
+      "id": "tez-140",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begründung",
+      "frage": "Wozu brauchst du überhaupt Bots?",
+      "antwort": "Zwei Aufgaben: (1) Das LLM kann das Level nicht selbst spielen; die Bots spielen es und liefern dem Report den **Spielverlauf** pro Welle (Leben, Gold, gebaute Türme, entkommene Gegner). (2) Sie prüfen die **Spielbarkeit** (Planer muss gewinnen können)."
+    },
+    {
+      "id": "tez-141",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begründung",
+      "frage": "Warum drei Bots statt einem?",
+      "antwort": "Drei Stärkestufen ergeben ein **Schwierigkeitsprofil** statt nur gewonnen/verloren: Gewinnt schon der Anfänger, ist das Level vermutlich zu leicht; verliert sogar der Experte, ist es unspielbar; ist der Abstand groß, zählen Entscheidungen. Genau das braucht das Ziel „Spaß für Gelegenheitsspieler\"."
+    },
+    {
+      "id": "tez-142",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Fakt",
+      "frage": "Welche Regeln gelten für alle Bots (Bot-Vertrag)?",
+      "antwort": "Sie benutzen nur Spieleraktionen (bauen, verkaufen, Welle früh rufen), dieselbe Simulation wie der Mensch, entscheiden alle 0,5 s und haben einen eigenen Zufallsstrom mit Seed, also sind sie reproduzierbar."
+    },
+    {
+      "id": "tez-143",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begriff",
+      "frage": "Wie funktioniert der Zufalls-Bot?",
+      "antwort": "Er stellt den Anfänger dar: Sobald das Gold reicht, baut er einen zufälligen Turmtyp auf einem zufälligen freien Platz. Untere Grenze: „spielt ohne nachzudenken\"."
+    },
+    {
+      "id": "tez-144",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begriff",
+      "frage": "Wie funktioniert der Greedy-Bot?",
+      "antwort": "Durchschnittlicher Spieler ohne Vorausschau. **Wo:** immer der freie Platz, der am meisten Weg in Reichweite hat. **Was:** Ist der Anteil gepanzerter Gegner der nächsten Welle (nach **Anzahl**, wie auf dem Bildschirm: „7x fast, 2x armored\") größer als der Anteil der Magier unter seinen Türmen, baut er einen Magier, sonst einen Bogenschützen. **Wann:** sobald das Gold reicht. Keine Bomben, verkauft nie, ruft nie früh."
+    },
+    {
+      "id": "tez-145",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Praxis",
+      "frage": "Greedy sieht „6x fast, 3x armored\" und hat 2 Bogenschützen, 0 Magier. Was baut er?",
+      "antwort": "Panzeranteil 3/9 = 0,33, Magieranteil 0/2 = 0. Da 0 < 0,33, baut er einen **Magier**, sobald das Gold reicht (er spart darauf)."
+    },
+    {
+      "id": "tez-146",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begründung",
+      "frage": "Warum rechnet Greedy mit der Anzahl und nicht mit den Lebenspunkten der Gegner?",
+      "antwort": "Ein durchschnittlicher Spieler schätzt nach dem, was er sieht (Anzahl). Ein gepanzerter Gegner hat aber 170 statt 60 Leben, wiegt also fast dreimal so viel; nach Anzahl baut Greedy daher eher zu wenige Magier. Genau dieser Unterschied zwischen Augenmaß und Regelwissen trennt den Durchschnittsspieler vom Experten."
+    },
+    {
+      "id": "tez-147",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begriff",
+      "frage": "Wie funktioniert der Planer?",
+      "antwort": "Er spielt **vor** dem eigentlichen Spiel 27 feste Strategien in der Simulation bis zum Ende durch und spielt dann die beste. Strategie = Magier-Faktor (0,6 / 1,0 / 1,4) × Bombenanteil (0 / 0,2 / 0,35) × frühes Rufen (nie / wenn das Feld leer ist / sofort) = 3×3×3 = 27. Rangfolge: gewonnen > übrige Leben > erreichte Welle > Gold. Dauer ca. 0,9 s pro Level.",
+      "merksatz": "27 Rezepte probekochen, das beste servieren."
+    },
+    {
+      "id": "tez-148",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begriff",
+      "frage": "Was ist der StrategyBot und warum ist er getrennt vom Planer?",
+      "antwort": "Der StrategyBot spielt genau **eine** vorgegebene Strategie (wie ein Koch nach Rezept, ohne eigene Entscheidung). Der Planer ist der Chefkoch: Er lässt 27 StrategyBots unsichtbar je ein ganzes Spiel spielen, vergleicht die Ergebnisse und wählt das beste Rezept. Getrennte Dateien = jede hat genau eine Aufgabe („wie spiele ich einen Plan?\" / „welchen Plan spiele ich?\"). Nach außen gibt es weiterhin drei Bots."
+    },
+    {
+      "id": "tez-149",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Rückfrage",
+      "frage": "Ist es nicht Schummeln, dass der Planer das ganze Level kennt?",
+      "antwort": "Nein, das ist Absicht. Er ist die **Obergrenze** für die Spielbarkeit („ein erfahrener Spieler, der das Level schon ein paar Mal versucht hat\"). Wäre er schwach, wüsste ich bei einer Niederlage nicht, ob das Level zu schwer oder der Bot zu schlecht ist, und der EA würde nur leichte Level als spielbar zählen. Menschliches Verhalten nachzuahmen ist Aufgabe von Greedy und Zufall. Er ist trotzdem begrenzt: 27 feste Pläne, kein Verkaufen, kein Planwechsel im Spiel."
+    },
+    {
+      "id": "tez-150",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Fakt",
+      "frage": "Welche Ergebnisse haben die Bots auf 50 Leveln?",
+      "antwort": "Planer 46/50 gewonnen (92 %, Ø 13,7 Leben übrig), Greedy 35/50 (70 %, Ø 8,9), Zufall 49/150 (33 %, Ø 3,5; drei Zufalls-Seeds pro Level). Die erwartete Reihenfolge Zufall < Greedy < Planer stimmt und wird automatisch getestet. 4 Level gewinnt keine Strategie (unspielbar), 11 Level gewinnt nur der Planer."
+    },
+    {
+      "id": "tez-151",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Fakt",
+      "frage": "Was zeigt die Zahl „gewinnende Pläne pro Level\"?",
+      "antwort": "Sie schwankt zwischen 0 und 27 (z. B. Seed 4: 1 von 27, Seed 1: 16 von 27). Für den Report ist das eine nützliche Tatsache: „Auf wie viele verschiedene Arten kann man dieses Level gewinnen?\""
+    },
+    {
+      "id": "tez-152",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Fakt",
+      "frage": "Welche Regelschwächen haben die Bots aufgedeckt?",
+      "antwort": "(1) Der Magier war gegen **beide** Gegnertypen stärker als der Bogenschütze. Korrigiert: Bogenschütze 0,5 s / 9 Schaden (gegen schnelle Gegner am besten, 18 Schaden/s), Magier 1,5 s / 22 Schaden (gegen gepanzerte am besten). (2) Oft fehlen Bauplätze, nicht Gold. (3) Die **Bombe hat keine Rolle**: Der Planer wählt sie in keinem der 50 Level."
+    },
+    {
+      "id": "tez-153",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begründung",
+      "frage": "Warum hat die Bombe keine Rolle?",
+      "antwort": "Gegen einen einzelnen Gegner ist sie immer der schlechteste und teuerste Turm (65 Gold). Ihr Vorteil wäre Flächenschaden, aber die Gegner laufen mit ca. 1–1,4 Zellen Abstand und der Radius ist 1 Zelle; Gedränge gibt es nur an Zusammenführungen. Offene Frage an den Betreuer: Regel anpassen (z. B. ein kleiner dritter Gegnertyp, der in Gruppen kommt) oder die Bombe herausnehmen; die billigste Lösung, die den Umfang nicht vergrößert."
+    },
+    {
+      "id": "tez-154",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Fakt",
+      "frage": "Was ist das beste einzelne Verhalten, das der Planer gefunden hat?",
+      "antwort": "Die nächste Welle **früh rufen, wenn das Feld leer ist** (37 von 50 als Einzelplan, in 43 von 50 Leveln gewählt). „Sofort rufen\" ist dagegen schlecht (9/50): Die Wellen überlappen, und der Bonus (10–25 Gold, weniger als ein Turm) wiegt den Lebensverlust nicht auf."
+    },
+    {
+      "id": "tez-155",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Begründung",
+      "frage": "Warum kein Reinforcement-Learning-Bot?",
+      "antwort": "Der Betreuer wollte keine zweite RL-Schleife. Der EA erzeugt bei jeder Bewertung ein **neues** Level; für jedes Level einen Agenten zu trainieren ist unmöglich. Suche in einer deterministischen Simulation ist billig und erklärbar."
+    },
+    {
+      "id": "tez-156",
+      "kategorie": "Bots (Frage des Betreuers: „Wie sind die designed und warum?\")",
+      "typ": "Rückfrage",
+      "frage": "Spielen die Bots wie Menschen?",
+      "antwort": "Nein, nur grob. Deshalb entscheidet am Ende die Nutzerstudie; die Bots liefern nur Fakten für den Report und prüfen die Spielbarkeit."
+    },
+    {
+      "id": "tez-157",
+      "kategorie": "Level-Report",
+      "typ": "Begriff",
+      "frage": "Was steht im Level-Report?",
+      "antwort": "(1) Level-Fakten: Topologie, Bauplätze, Wirtschaft, Wellen. (2) Spielverlauf der drei Bots pro Welle: Leben, Gold am Anfang/Ende, gebaute/verkaufte Türme, entkommene Gegner. (3) Das Ziel und eine kurze Rubrik. Format: Text für das LLM + JSON."
+    },
+    {
+      "id": "tez-158",
+      "kategorie": "Level-Report",
+      "typ": "Begründung",
+      "frage": "Warum enthält der Report keine fertigen Qualitätswerte wie „Fairness = 0,7\"?",
+      "antwort": "Dann hätten wir das Bauchgefühl nur versteckt wieder eingebaut. Der Report enthält nur Fakten und Ereignisse; das Urteil soll vom LLM kommen."
+    },
+    {
+      "id": "tez-159",
+      "kategorie": "Level-Report",
+      "typ": "Begründung",
+      "frage": "Warum kein Screenshot statt eines Textreports?",
+      "antwort": "Kleine Modelle lesen Bilder und räumliche Zusammenhänge schwach, und ein Bild zeigt nicht, **wie das Spiel verlaufen ist** (welche Welle kritisch war, wann das Gold knapp wurde). Bilder wären höchstens ein Zusatzexperiment."
+    },
+    {
+      "id": "tez-160",
+      "kategorie": "Level-Report",
+      "typ": "Begründung",
+      "frage": "Warum kein reiner Zahlenvektor (nur die Gene)?",
+      "antwort": "Ein Vektor sagt nichts darüber, was beim Spielen passiert. Der Spielverlauf der Bots übersetzt das zeitliche Erlebnis (Tempo, Goldknappheit, kritische Welle) in Text."
+    },
+    {
+      "id": "tez-161",
+      "kategorie": "Level-Report",
+      "typ": "Fakt",
+      "frage": "Welche Rolle spielen die Rubrikfragen?",
+      "antwort": "Dieselben Fragen stehen später im Fragebogen der Nutzerstudie (z. B. Spaß, passende Schwierigkeit, Entscheidungen wichtig, nochmal spielen). So kann man LLM und Spieler direkt vergleichen."
+    },
+    {
+      "id": "tez-162",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Fakt",
+      "frage": "Ist die Nutzerstudie der Hauptaspekt?",
+      "antwort": "Ja, sie ist die eigentliche Evaluation. Der Betreuer findet das gut, weil Evaluation aktuell der große Knackpunkt bei LLM-basierter Forschung ist; die Studie rechtfertigt den hohen Anteil an LLM-Nutzung.",
+      "merksatz": "Das LLM bewertet, Menschen bewerten das LLM."
+    },
+    {
+      "id": "tez-163",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Begründung",
+      "frage": "Warum lässt du die LLM-Ergebnisse nicht von einem anderen LLM prüfen?",
+      "antwort": "Das wäre zirkulär: LLM bewertet LLM. Die Wahrheit über „Spaß\" können nur Spieler liefern."
+    },
+    {
+      "id": "tez-164",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Fakt",
+      "frage": "Wie soll die Nutzerstudie aussehen (Vorschlag, noch nicht entschieden)?",
+      "antwort": "15–20 Gelegenheitsspieler. Jeder spielt mindestens ein Level aus jeder Bedingung (V0, V2, V3), in wechselnder Reihenfolge und **blind** (man weiß nicht, woher ein Level kommt). 6–8 Wellen, ca. 3–5 Minuten pro Level. Nach jedem Level ein kurzer Fragebogen (Likert 1–7, gleiche Fragen wie die Rubrik). Auswertung: Boxplots pro Bedingung, gepaarte nichtparametrische Tests (Friedman/Wilcoxon) mit Effektgröße, vorsichtige Interpretation."
+    },
+    {
+      "id": "tez-165",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Begründung",
+      "frage": "Warum blind und in wechselnder Reihenfolge?",
+      "antwort": "Blind, damit die Erwartung („das ist das KI-Level\") die Bewertung nicht beeinflusst. Wechselnde Reihenfolge, damit Lern- und Ermüdungseffekte nicht immer dieselbe Bedingung treffen."
+    },
+    {
+      "id": "tez-166",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Fakt",
+      "frage": "Wo genau wird ein LLM in der Methode eingesetzt, und wo nicht?",
+      "antwort": "**Genau zweimal:** V2: bewertet jedes Level anhand des Reports. V3: schreibt einmalig die Fitnessfunktion. **Nicht:** Level bauen (handgeschriebene Designer), spielen (Bots), Report schreiben (Code, nur Fakten), Studie auswerten (Menschen)."
+    },
+    {
+      "id": "tez-167",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Praxis",
+      "frage": "Was wird für die Reproduzierbarkeit festgehalten?",
+      "antwort": "Gleiches Modell und gleiche Version, niedrige Temperatur, festes Prompt-Template, V2 und V3 mit demselben Modell, jeder Aufruf wird protokolliert (Prompt, Antwort, Dauer)."
+    },
+    {
+      "id": "tez-168",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Begriff",
+      "frage": "Welche bekannten Risiken hat LLM-as-a-Judge?",
+      "antwort": "Positions- und Längenbias, Bevorzugung eigener Texte (Zheng et al. 2023), schwankende Noten bei gleicher Eingabe, und dass sich das Modell an einer einzelnen Zahl festhält (z. B. „gewonnen ja/nein\"). Gegenmittel: mehrere Wiederholungen mitteln, Konsistenz und Robustheit testen."
+    },
+    {
+      "id": "tez-169",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Rückfrage",
+      "frage": "Der Betreuer will die „LLM-Nutzung abstecken\": Was könnte er meinen?",
+      "antwort": "Zwei Lesarten: (a) die Rolle des LLM in der Methode (siehe oben), oder (b) wie ich selbst KI-Werkzeuge beim Programmieren und Schreiben nutze. Im Gespräch nachfragen: „Meinst du die Rolle des LLM in der Methode oder auch meine eigene Nutzung von KI-Werkzeugen?\""
+    },
+    {
+      "id": "tez-170",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Praxis",
+      "frage": "Wie beschreibst du deine eigene Nutzung von KI-Werkzeugen (falls gefragt)?",
+      "antwort": "Der Code entsteht mit einem KI-Assistenten, aber kontrolliert: Datei für Datei, jede wichtige Zeile wird mir erklärt, ich stelle Fragen, teste und treffe die Entscheidungen; die Entscheidungen und Gründe sind im Entscheidungslog dokumentiert. Vorher die Regeln der TU Dortmund prüfen (Eigenständigkeitserklärung, KI-Hilfsmittel) und fragen, wie die Nutzung in der Arbeit angegeben werden soll."
+    },
+    {
+      "id": "tez-171",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Begriff",
+      "frage": "Was sind die verwandten Arbeiten, die du nennen solltest?",
+      "antwort": "ChatPCG (2024) und PCGRLLM (2025): LLM schreibt Rewards für PCGRL, nächster Vorläufer von V3. Eureka (2024): LLM schreibt Reward-Code mit evolutionärer Verbesserung. Zheng et al. 2023: LLM-as-a-Judge und seine Biases. QDAIF (2024): LM bewertet innerhalb eines EA. Collins et al. 2026: LLM-Urteile über Spiele im Vergleich mit Menschen. Lücke: LLM als Judge für Spiel-Level, validiert mit einer Nutzerstudie, gibt es kaum."
+    },
+    {
+      "id": "tez-172",
+      "kategorie": "Nutzerstudie und LLM-Nutzung",
+      "typ": "Begründung",
+      "frage": "Was unterscheidet dich von ChatPCG / PCGRLLM?",
+      "antwort": "EA statt Reinforcement Learning, kleine offene Modelle auf dem Lehrstuhl-Server, direkter Vergleich von Judge (V2) und generierter Fitnessfunktion (V3), und Validierung mit Menschen."
+    },
+    {
+      "id": "tez-173",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Fakt",
+      "frage": "Was hat der Betreuer für den LLM-Zugang bereitgestellt?",
+      "antwort": "Zugang zum Ollama-Server des Lehrstuhls mit einem persönlichen Zugangstoken, Hardware 1× NVIDIA Tesla V100 mit 32 GB VRAM. Zugriff per HTTP-API direkt aus Python, kein SSH."
+    },
+    {
+      "id": "tez-174",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Fakt",
+      "frage": "Welche Modelle gibt es auf dem Server?",
+      "antwort": "llama3.2 (zum Testen, „dumm aber blitzschnell\", ca. 100 Token/s), ein Qwen-27B-Modell (Empfehlung des Betreuers: guter Kompromiss, ca. 35 Token/s; exakter Name über die Modellliste), außerdem glm-4.7-flash, gemma4:26b, qwen3:30b, mistral-small3.2:24b, qwen3-coder:30b, devstral-small-2:24b, laguna-xs-2.1, nemotron-cascade-2:30b, qwen3.5:9b."
+    },
+    {
+      "id": "tez-175",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Begriff",
+      "frage": "Was bedeutet „Drop-in-Replacement\" hier?",
+      "antwort": "Auf dem Server läuft dasselbe Programm wie lokal (Ollama), also dieselbe API. Im Python-Code ändern sich nur **Adresse und Zugangsdaten** (lokal `http://localhost:11434`). Man entwickelt lokal mit einem kleinen Modell und wechselt dann per Einstellung auf den Server."
+    },
+    {
+      "id": "tez-176",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Praxis",
+      "frage": "Wie testet man die Verbindung zum Server?",
+      "antwort": "Im Terminal Adresse und Token als Umgebungsvariablen setzen (Token in **einfachen Anführungszeichen**, weil er Sonderzeichen enthält), dann mit `curl -u \"$TUDO_OLLAMA_AUTH\" \"$TUDO_OLLAMA_URL/api/tags\"` die Modellliste abrufen und mit `/api/generate` und `llama3.2` eine erste Antwort holen."
+    },
+    {
+      "id": "tez-177",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Praxis",
+      "frage": "Was tun, wenn die Verbindung nicht klappt?",
+      "antwort": "**401 Unauthorized:** Anmeldung funktioniert anders, statt Basic Auth (`-u`) einen `Authorization: Bearer`-Header probieren, sonst beim Betreuer nachfragen. **Lange Wartezeit / Timeout:** Der Server ist vermutlich nur aus dem Uni-Netz erreichbar, also TU-Dortmund-VPN einschalten."
+    },
+    {
+      "id": "tez-178",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Praxis",
+      "frage": "Worauf muss man beim Token achten?",
+      "antwort": "Nie in Code, Notizen oder Git schreiben; in Python aus einer Umgebungsvariable oder einer `.env`-Datei lesen, die in `.gitignore` steht. Die Adresse ist `http` (unverschlüsselt), also nicht in offenen WLANs nutzen, lieber über VPN oder im Uni-Netz. Falls der Token irgendwo landet, einen neuen anfordern."
+    },
+    {
+      "id": "tez-179",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Begründung",
+      "frage": "Warum ist die erste Anfrage an ein Modell immer langsam?",
+      "antwort": "Das Modell muss erst von der Festplatte in den Grafikspeicher (VRAM) geladen werden, bei 27B-Modellen kann das Dutzende Sekunden dauern. Danach liegt es bereit. Folge: Beim Messen die erste Anfrage („Aufwärmen\") nicht mitzählen und nicht ständig zwischen Modellen wechseln; in 32 GB passt vermutlich nur ein großes Modell gleichzeitig."
+    },
+    {
+      "id": "tez-180",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Fakt",
+      "frage": "Warum können Antworten manchmal langsamer sein?",
+      "antwort": "Der Server ist geteilt: Eine andere Forschungsarbeit nutzt ihn gleichzeitig. Gemessene Zeiten hängen von der Last ab und sind nur Richtwerte."
+    },
+    {
+      "id": "tez-181",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Begriff",
+      "frage": "Was meint der Betreuer mit „erst zum Experimentieren und Debuggen nutzen\"?",
+      "antwort": "Jetzt: Prompts ausprobieren, den Python-Client schreiben, die Konsistenz des Judges testen, Fehler suchen. Für die echten Experimentläufe (V2/V3-EA-Läufe) bekomme ich den Server für eine **begrenzte Zeit exklusiv**."
+    },
+    {
+      "id": "tez-182",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Praxis",
+      "frage": "Was muss bis zur exklusiven Serverzeit fertig sein?",
+      "antwort": "Alles getestet: EA, Logging, Batch-Schnittstelle, Wiederaufnahme nach Abbruch, ein schriftlicher Laufplan. Die exklusive Zeit ist begrenzt und soll nicht fürs Debuggen draufgehen; sie wird 1–2 Wochen vorher mit dem Betreuer abgesprochen."
+    },
+    {
+      "id": "tez-183",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Fakt",
+      "frage": "Reicht der V100, oder braucht man den geplanten A100-Server (2× 40 GB)?",
+      "antwort": "Grobe Schätzung (noch zu messen): ein Judge-Aufruf ca. 5–10 s (Report 1,5–3k Token lesen, ca. 100–200 Token antworten bei ca. 35 Token/s). Ein EA-Lauf (5+5, 25 Generationen) ≈ 130 Bewertungen, mit 3 Wiederholungen ≈ 400 Aufrufe ≈ 1 Stunde; 5 Läufe ≈ 5 Stunden. V3 braucht nur einen Aufruf. Also reicht der V100 vermutlich; A100 wäre nützlich für größere Modelle oder mehr Wiederholungen."
+    },
+    {
+      "id": "tez-184",
+      "kategorie": "LLM-Server des Lehrstuhls (Ollama)",
+      "typ": "Praxis",
+      "frage": "Was ist die „Thinking\"-Falle bei Qwen3-Modellen?",
+      "antwort": "Qwen3-Modelle schreiben vor der Antwort oft einen langen Denktext (hunderte bis tausende Token). Das macht jeden Aufruf 5–10-mal langsamer. In Ollama lässt sich das über die `think`-Einstellung abschalten; wird bei der Python-Seite gemessen."
+    },
+    {
+      "id": "tez-185",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Fakt",
+      "frage": "Wie geht es nach dem Gespräch am 03.12. weiter?",
+      "antwort": "Finale Besprechung zu zweit mit Fabian → Vorstellung des Plans bei Prof. Buchin (Zweitbetreuer, EA und LLM) → offizielle Anmeldung der Arbeit."
+    },
+    {
+      "id": "tez-186",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Fakt",
+      "frage": "Welche drei Punkte will der Betreuer im Gespräch klären?",
+      "antwort": "(1) Was beeinflussen die ca. 15 Gene? (2) Wie und warum sind die drei Bots so designed? (3) Ist die Nutzerstudie der Hauptaspekt, und wie genau stecken wir die LLM-Nutzung ab?"
+    },
+    {
+      "id": "tez-187",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Fakt",
+      "frage": "Was hat der Betreuer zum Titel gesagt?",
+      "antwort": "Den Titel finden wir gemeinsam mit Prof. Buchin. Er soll **sachlich und technisch** sein, also keine Fragezeichen oder Ähnliches. Die Sprache des Titels folgt der Sprache der Arbeit."
+    },
+    {
+      "id": "tez-188",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Fakt",
+      "frage": "Was sind sachliche Titelvorschläge?",
+      "antwort": "Englisch: „LLM-Based Evaluation of Procedurally Generated Tower Defense Levels: LLM-as-a-Judge versus LLM-Generated Fitness Functions\". Deutsch: „LLM-basierte Bewertung prozedural generierter Tower-Defense-Level: LLM-as-a-Judge und LLM-generierte Fitnessfunktionen im Vergleich\"."
+    },
+    {
+      "id": "tez-189",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Fakt",
+      "frage": "Was hat der Betreuer zur Sprache der Arbeit gesagt?",
+      "antwort": "Englisch oder Deutsch liegt komplett bei mir; ich soll es mir überlegen, der Titel ist dann in der gewählten Sprache."
+    },
+    {
+      "id": "tez-190",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Begründung",
+      "frage": "Was spricht für Englisch, was für Deutsch?",
+      "antwort": "Englisch: Literatur und Fachbegriffe sind englisch, und die Arbeit ist später direkt nutzbar (Master-Bewerbung, evtl. Paper). Deutsch: sinnvoll, wenn man darin klarer schreibt. Entscheidend: In welcher Sprache schreibe ich 40–60 Seiten klarer und mit weniger Mühe? Fragebogen und Spieltexte der Studie können unabhängig davon deutsch sein; Prompts für das LLM werden ohnehin englisch."
+    },
+    {
+      "id": "tez-191",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Praxis",
+      "frage": "Welche Fragen stelle ich selbst im Gespräch?",
+      "antwort": "Anmeldung (Formular, Bearbeitungszeit, Termin bei Prof. Buchin und in welcher Form), was genau mit „LLM-Nutzung\" gemeint ist, Nutzerstudie (Einwilligung/Ethik, Teilnehmer, Vorlage am Lehrstuhl), exklusive Serverzeit (Vorlauf und Dauer), Bombe anpassen oder weglassen, wie oft künftig Abstimmung."
+    },
+    {
+      "id": "tez-192",
+      "kategorie": "Organisatorisches (Gespräch 03.12.)",
+      "typ": "Praxis",
+      "frage": "Was zeige ich im Gespräch?",
+      "antwort": "Das Pipeline-Diagramm und eine Live-Demo: ein Level öffnen, mit Taste B den Planer zuschauen lassen („erst spielt er 27 Pläne im Kopf durch, dann den besten\"), und wenn möglich das Ergebnis des ersten Server-Tests (Antwortzeit des 27B-Modells)."
+    },
+    {
+      "id": "tez-193",
+      "kategorie": "Zeitplan",
+      "typ": "Fakt",
+      "frage": "Was ist schon fertig?",
+      "antwort": "Spielbares Tower-Defense-Spiel mit fünf Designern, deterministische Simulation, drei Bots mit Protokoll pro Welle, automatische Tests (Determinismus, 1000 Level, Konsistenz der Bot-Protokolle), Ollama lokal installiert, Serverzugang erhalten."
+    },
+    {
+      "id": "tez-194",
+      "kategorie": "Zeitplan",
+      "typ": "Fakt",
+      "frage": "Was sind die nächsten Schritte?",
+      "antwort": "F1 Genom (ca. 1 Woche) → F3 Level-Report + Batch-Schnittstelle (ca. 1 Woche) → F4 Python: LLM-Client und Tests des Judges (1–2 Wochen) → F5 EA-Läufe V0/V2/V3 (ca. 2 Wochen, exklusiver Server) → F6 Studienlevel (6–8 Wellen), Pilot, Nutzerstudie (2–3 Wochen) → F7 Auswertung und Schreiben (Schreiben parallel ab F4)."
+    }
+  ]
+}
