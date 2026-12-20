@@ -1,0 +1,874 @@
+@@ sflquiz | 01 Introduction | Which three goals form the CIA triad?
+O: Confidentiality, Integrity, Authenticity
+O: *Confidentiality, Integrity, Availability
+O: Confidentiality, Identity, Accountability
+O: Cryptography, Integrity, Anonymity
+WHY: A = Availability. Authenticity ve accountability ek hedeflerdir, triad'a dahil değildir.
+
+@@ sflquiz | 01 Introduction | A DDoS attack makes an online shop unreachable. Which goal is violated?
+O: Confidentiality
+O: Integrity
+O: *Availability
+O: Non-repudiation
+WHY: Servis yetkili kullanıcılara ulaşılamaz oluyor. Veri sızmadı ve değişmedi.
+
+@@ sflquiz | 01 Introduction | What does non-repudiation add to authenticity?
+O: The message is additionally encrypted
+O: *The proof can also be verified by a third party
+O: The sender stays anonymous
+O: The sender can prove it without using any key
+WHY: İmzalı belgede gönderen, eylemini üçüncü bir kişi önünde de inkâr edemez.
+
+@@ sflquiz | 01 Introduction | Which two security goals conflict with each other?
+O: Integrity and authenticity
+O: Confidentiality and integrity
+O: *Accountability and anonymity
+O: Availability and non-repudiation
+WHY: Biri eylemi kimliğe bağlamak ister, diğeri kimliğin bilinmemesini.
+
+@@ sflquiz | 01 Introduction | An attacker secretly changes the amount of a bank transfer in transit. Which goal is violated?
+O: *Integrity
+O: Availability
+O: Anonymity
+O: Accountability
+WHY: Integrity: veri sadece yetkili ve amaçlanan şekilde değiştirilebilmeli.
+
+@@ sflquiz | 01 Introduction | A library can record which user read which eBook. Which goal is this an example of?
+O: Anonymity
+O: Confidentiality
+O: Availability
+O: *Accountability
+WHY: Accountability = eylemleri bir kimliğe kadar izleyebilmek.
+
+@@ sflquiz | 02 Symmetric Cryptography | What does Kerckhoffs's principle demand?
+O: The algorithm must be kept secret as long as possible
+O: *The system must stay secure even if everything except the key is known
+O: The system must be so complex that nobody can understand the algorithm
+O: Only symmetric algorithms may be published
+WHY: Sadece anahtar gizli olmalı; güvenlik algoritmanın gizliliğine dayanmamalı.
+
+@@ sflquiz | 02 Symmetric Cryptography | An OTP key is used for two messages. What does the attacker get from c1 ⊕ c2?
+O: The key k
+O: Both plaintexts directly
+O: *m1 ⊕ m2
+O: Nothing, the result looks random
+WHY: k iki kez XOR'lanınca yok olur ve iki düz metnin XOR'u sızar.
+
+@@ sflquiz | 02 Symmetric Cryptography | What does a correctly used OTP ciphertext (without padding) still reveal?
+O: The first block of the plaintext
+O: *The length of the message
+O: Repeated patterns
+O: The key length modulo 128
+WHY: OTP kanıtlanabilir şekilde güvenlidir, sadece mesaj uzunluğu görünür.
+
+@@ sflquiz | 02 Symmetric Cryptography | What is the block size of AES-256?
+O: *128 bits
+O: 192 bits
+O: 256 bits
+O: 512 bits
+WHY: AES'te blok her zaman 128 bittir; 128/192/256 sadece anahtar boyutudur.
+
+@@ sflquiz | 02 Symmetric Cryptography | What is the order of the AES round primitives?
+O: ShiftRows, SubBytes, AddRoundKey, MixColumns
+O: AddRoundKey, MixColumns, ShiftRows, SubBytes
+O: *SubBytes, ShiftRows, MixColumns, AddRoundKey
+O: SubBytes, MixColumns, ShiftRows, AddRoundKey
+WHY: Sıra: byte'ları değiştir, satırları kaydır, sütunları karıştır, round key ekle.
+
+@@ sflquiz | 02 Symmetric Cryptography | How many round keys does AES-128 need?
+O: 10
+O: *11
+O: 14
+O: 16
+WHY: 10 round + 1 başlangıç anahtarı = 11 (k0 … k10).
+
+@@ sflquiz | 02 Symmetric Cryptography | Why does AES not use the same key k in every round?
+O: Decryption would become impossible
+O: The ciphertext would get longer
+O: The S-box only works with different keys
+O: *Self-similar rounds would allow slide attacks
+WHY: Aynı round key'ler round'ları birbirine benzetir; Rcon da farklılığı garanti eder.
+
+@@ sflquiz | 02 Symmetric Cryptography | Why is the "ECB penguin" still recognizable?
+O: The image was encrypted with a key that is too short
+O: *Equal plaintext blocks give equal ciphertext blocks
+O: ECB encrypts only every second block
+O: The IV was reused
+WHY: ECB her bloğu bağımsız ve aynı anahtarla şifreler, desenler görünür kalır. ECB'de IV yoktur.
+
+@@ sflquiz | 02 Symmetric Cryptography | CBC decryption: one bit in ciphertext block c_x is flipped. What happens?
+O: Only the flipped bit changes in m_x, all else stays intact
+O: All blocks from m_x on become garbage
+O: *m_x becomes garbage, and one bit in m_(x+1) is flipped
+O: Nothing, CBC detects the error
+WHY: c_x hem kendi bloğunun çözülmesinde hem de sonraki bloğun XOR'unda kullanılır.
+
+@@ sflquiz | 02 Symmetric Cryptography | Which property must the IV in CBC have?
+O: It must be secret
+O: It must be 0 for the first message
+O: *It must not be predictable
+O: It must be equal to the key length in bits
+WHY: IV gizli olmak zorunda değil ama tahmin edilememeli (yoksa BEAST).
+
+@@ sflquiz | 02 Symmetric Cryptography | What must never happen in CTR mode?
+O: The same plaintext is encrypted under two different keys
+O: The counter is publicly known
+O: Blocks are encrypted in parallel
+O: *An IV/counter combination repeats under the same key
+WHY: Tekrar ederse aynı pad iki kez kullanılır, yani OTP reuse olur.
+
+@@ sflquiz | 02 Symmetric Cryptography | Which statement about parallelization is correct?
+O: CBC encryption can be parallelized, CBC decryption cannot
+O: *CBC decryption can be parallelized, CBC encryption cannot
+O: Neither CTR encryption nor CTR decryption can be parallelized
+O: Both CBC encryption and decryption can be parallelized
+WHY: Şifrelemede c_i için c_(i-1) beklenir; çözmede tüm c blokları zaten bellidir.
+
+@@ sflquiz | 02 Symmetric Cryptography | How many attempts does finding a collision for an ideal n-bit hash take?
+O: n²
+O: 2^n
+O: *2^(n/2)
+O: 2^(n-1)
+WHY: Birthday paradox: çift sayısı karesel arttığı için 2^(n/2) yeter. 2^n preimage içindir.
+
+@@ sflquiz | 02 Symmetric Cryptography | Given m and h(m), it is hard to find m' ≠ m with the same hash. What is this property called?
+O: Collision resistance
+O: Preimage resistance
+O: *Second preimage resistance
+O: Compression
+WHY: Burada m verilmiştir. Collision resistance'ta saldırgan iki girdiyi de kendisi seçer.
+
+@@ sflquiz | 02 Symmetric Cryptography | Which hash function is a good choice today?
+O: MD5
+O: SHA-1
+O: *SHA-256
+O: CRC32
+WHY: MD5 kırık, SHA-1 (kısmen) kırık. CRC32 kriptografik hash değildir.
+
+@@ sflquiz | 02 Symmetric Cryptography | Which MAC construction is vulnerable to length extension with Merkle-Damgård hashes?
+O: *H(k | m)
+O: H(m | k)
+O: HMAC
+O: GCM
+WHY: Saldırgan digest'ten iç durumu alıp k'yi bilmeden hesaplamaya devam eder.
+
+@@ sflquiz | 02 Symmetric Cryptography | What does AEAD offer in addition to AE?
+O: Non-repudiation for the sender
+O: Compression of the associated data before encryption
+O: *Integrity for associated data that is not encrypted
+O: Encryption without a key
+WHY: Örneğin şifrelenmeyen header'lar da değiştirilmeye karşı korunur.
+
+@@ sflquiz | 02 Symmetric Cryptography | Which is one of the pitfalls of CBC-MAC?
+O: Using two different keys for encryption and tagging
+O: *Using the same key for encryption and tagging
+O: Using fixed-size messages
+O: Using an unpredictable IV
+WHY: k ve tk farklı olmalı, mesaj boyutu sabit olmalı, IV tahmin edilememeli.
+
+@@ sflquiz | 03 Asymmetric Cryptography | How many symmetric keys do 10 users need to communicate pairwise?
+O: 10
+O: *45
+O: 90
+O: 100
+WHY: n(n-1)/2 = 10·9/2 = 45.
+
+@@ sflquiz | 03 Asymmetric Cryptography | What does the attacker have to do in Merkle's Puzzle, compared to Bob?
+O: Solve exactly one puzzle, like Bob
+O: Solve all n puzzles in every single case
+O: *Solve about half of the n puzzles on average
+O: Nothing, S_j is sent in plaintext
+WHY: Bob O(N), saldırgan O(N·n). Fark sadece n katı olduğu için pratikte yetmez.
+
+@@ sflquiz | 03 Asymmetric Cryptography | Which values are public in DHKE?
+O: g, p, x, y
+O: g, p, k
+O: *g, p, X, Y
+O: Only p
+WHY: x, y üsleri ve k gizlidir; X = g^x ve Y = g^y açıkça gönderilir.
+
+@@ sflquiz | 03 Asymmetric Cryptography | DHKE with p = 11, g = 2, x = 3, y = 4. What is the shared key k?
+O: 1
+O: *4
+O: 5
+O: 8
+WHY: k = 2^(3·4) = 2^12 mod 11. 2^10 ≡ 1, yani 2^2 = 4.
+
+@@ sflquiz | 03 Asymmetric Cryptography | On which hard problem does DHKE rely?
+O: Factoring large numbers
+O: Finding hash collisions
+O: *The discrete logarithm
+O: Computing modular inverses
+WHY: X = g^x mod p'den x'i bulmak zordur. Factoring RSA'nın temelidir; ters almak EEA ile kolaydır.
+
+@@ sflquiz | 03 Asymmetric Cryptography | Square-and-multiply: what do you do for a 0 bit in the exponent (after the first 1)?
+O: Nothing
+O: *Only square
+O: Only multiply
+O: Square and multiply
+WHY: 0 → kare al; 1 → kare al ve g ile çarp.
+
+@@ sflquiz | 03 Asymmetric Cryptography | What is the inverse of 3 modulo 10?
+O: 3
+O: 4
+O: *7
+O: It does not exist
+WHY: 3·7 = 21 ≡ 1 (mod 10).
+
+@@ sflquiz | 03 Asymmetric Cryptography | When does the multiplicative inverse of k modulo p exist?
+O: Only if k is prime
+O: Only if k is smaller than p/2
+O: Always
+O: *If and only if gcd(k, p) = 1
+WHY: k ve p aralarında asal olmalı. Mod 10'da örneğin 2, 4, 5, 6, 8'in tersi yoktur.
+
+@@ sflquiz | 03 Asymmetric Cryptography | What is φ(15)?
+O: 7
+O: *8
+O: 14
+O: 15
+WHY: 15 = 3·5, φ = (3-1)(5-1) = 8.
+
+@@ sflquiz | 03 Asymmetric Cryptography | In RSA, d is the inverse of e modulo ...
+O: n
+O: p
+O: p + q
+O: *φ(n)
+WHY: e·d ≡ 1 (mod φ(n)). Mod n ile karıştırmak klasik sınav hatasıdır.
+
+@@ sflquiz | 03 Asymmetric Cryptography | RSA with n = 33, e = 3: what is the ciphertext of m = 2?
+O: 2
+O: 6
+O: *8
+O: 32
+WHY: c = m^e mod n = 2^3 mod 33 = 8.
+
+@@ sflquiz | 03 Asymmetric Cryptography | Which is NOT a weakness of textbook RSA?
+O: It is deterministic
+O: It is malleable
+O: *The public key reveals φ(n)
+O: It is prone to chosen-plaintext attacks
+WHY: φ(n)'i hesaplamak için p ve q gerekir. Diğer zayıflıkları OAEP padding giderir.
+
+@@ sflquiz | 03 Asymmetric Cryptography | Why is hybrid encryption used?
+O: Symmetric encryption is not secure enough
+O: *Public-key encryption is much slower than symmetric encryption
+O: Symmetric keys cannot be generated randomly
+O: Symmetric encryption cannot handle messages of arbitrary length
+WHY: Asimetrik kripto sadece simetrik anahtarı taşır, asıl veriyi hızlı simetrik şifreler (TLS, OpenPGP).
+
+@@ sflquiz | 03 Asymmetric Cryptography | Alice wants to sign a message for Bob. Which key does she use?
+O: Bob's public key
+O: Bob's private key
+O: Her own public key
+O: *Her own private key
+WHY: İmza = kendi private key'i. Bob, Alice'in public key'i ile doğrular.
+
+@@ sflquiz | 03 Asymmetric Cryptography | Why can a MAC not provide non-repudiation?
+O: MACs are based on broken hash functions
+O: *Both parties know the same key, so either could have created the tag
+O: MACs do not detect modifications
+O: The tag covers only the first block, so the rest could be changed
+WHY: Hakem bile etiketi hangi tarafın ürettiğini ayırt edemez.
+
+@@ sflquiz | 03 Asymmetric Cryptography | Why is plain DHKE vulnerable to a person-in-the-middle?
+O: The prime p is public, so k can be computed directly
+O: The key k is sent over the channel
+O: *Alice and Bob do not authenticate each other
+O: The discrete logarithm is easy
+WHY: Mallory iki ayrı anahtar değişimi yapar. Çözüm: signed DHKE. Pasif dinleyiciye karşı DHKE yeterlidir.
+
+@@ sflquiz | 03 Asymmetric Cryptography | What does forward secrecy achieve?
+O: Public keys can be revoked immediately
+O: *A leaked long-term key does not decrypt recorded past sessions
+O: A recipient cannot secretly forward a signed message to others
+O: Quantum computers cannot break the key
+WHY: Oturum anahtarları DHKE ile üretilir, uzun süreli anahtar sadece imzalar.
+
+@@ sflquiz | 03 Asymmetric Cryptography | How do quantum computers affect symmetric cryptography?
+O: Shor's algorithm breaks it completely
+O: Shor's algorithm finds AES keys in polynomial time
+O: *Grover's algorithm halves the effective key length
+O: Keys have to be 100 times longer
+WHY: Shor RSA, DHKE ve El Gamal'ı kırar; simetrik kripto uzun anahtarla ayakta kalır.
+
+@@ sflquiz | 04 Authentication | A chip card belongs to which category of proof?
+O: Knowledge
+O: *Possession
+O: Biometrics
+O: Location
+WHY: Possession = sahip olduğun şey (kart, token, private key).
+
+@@ sflquiz | 04 Authentication | How do you compute the entropy of a random password of length L over alphabet A?
+O: log2(L) · |A|
+O: L · |A|
+O: L^|A|
+O: *L · log2(|A|)
+WHY: |A|^L kombinasyonun log2'si L · log2(|A|) bittir.
+
+@@ sflquiz | 04 Authentication | Why was Adobe's password storage (2013) bad?
+O: The passwords were stored in plaintext
+O: *They were encrypted with 3DES in ECB mode, so patterns stayed visible
+O: They were hashed with bcrypt without a pepper
+O: They were hashed with unsalted MD5, so rainbow tables worked immediately
+WHY: Aynı 8 byte'lık parçalar aynı ciphertext'i verdi. Düz metin saklayan rockyou idi.
+
+@@ sflquiz | 04 Authentication | What is the main benefit of a salt?
+O: It keeps the hash function secret
+O: It makes weak passwords strong
+O: *Pre-computed tables become useless, and every hash must be attacked separately
+O: The attacker cannot verify guesses without first stealing the secret salt
+WHY: Salt gizli değildir, hash'in yanında durur. Zayıf parolayı güçlendirmez.
+
+@@ sflquiz | 04 Authentication | How does a pepper differ from a salt?
+O: A pepper is random per user and public
+O: *A pepper is secret and not stored in the password database
+O: A pepper replaces the hash function
+O: A pepper is stored next to the hash, a salt in the app
+WHY: Pepper uygulamada durur; sadece veritabanı sızarsa hash'ler brute-force edilemez.
+
+@@ sflquiz | 04 Authentication | Why is hash stretching (e.g., bcrypt, Argon2id) useful?
+O: It makes login faster
+O: It encrypts the hash, so a leaked database is worthless
+O: *It slows down brute force, while a single login stays acceptable
+O: It allows password recovery
+WHY: Tek bir giriş yavaş olabilir, ama milyarlarca deneme yapılamaz hâle gelir.
+
+@@ sflquiz | 04 Authentication | An attacker tests leaked username/password pairs on many other services. What is this called?
+O: Phishing
+O: Shoulder surfing
+O: Dictionary attack
+O: *Credential stuffing
+WHY: Aynı parolayı birden çok yerde kullananlarda işe yarar.
+
+@@ sflquiz | 04 Authentication | What is the weakness of CRAM-SHA1?
+O: The password is sent in plaintext
+O: *An eavesdropper can run an offline dictionary attack
+O: The response can be replayed forever
+O: The server must store a private key for every user
+WHY: Dinleyen kişi n'yi ve cevabı bilir, parolaları çevrimdışı dener. Nonce, replay'i engeller.
+
+@@ sflquiz | 04 Authentication | What does the client receive from the Kerberos Authentication Service?
+O: *A Ticket Granting Ticket
+O: A Service Ticket
+O: The password hash
+O: A session cookie
+WHY: AS → TGT, TGS → Service Ticket, sonra servise erişim. AS + TGS = KDC.
+
+@@ sflquiz | 04 Authentication | A fingerprint scanner rejects the rightful owner. What is this?
+O: False positive
+O: *False negative
+O: Replay attack
+O: Acceptance window
+WHY: Yetkili kişi reddedildi = false negative. Yetkisizin girmesi false positive olurdu.
+
+@@ sflquiz | 04 Authentication | Which problem is specific to counter-based tokens?
+O: The clock of the token drifts
+O: The password must be changed monthly
+O: *Pressing the button without logging in desynchronizes the counters
+O: A code stays valid for 30 seconds and can be reused meanwhile
+WHY: Sunucu sayacı sadece başarılı girişte artar. Acceptance window bunu tolere eder.
+
+@@ sflquiz | 04 Authentication | Why does U2F protect against phishing?
+O: The user checks the URL more carefully
+O: The relying party compares the IP address of the user with the registered one
+O: The code is valid for 30 seconds only
+O: *The browser passes on the real origin, and no key exists for the fake domain
+WHY: Origin kontrolünü insan değil tarayıcı ve authenticator yapar.
+
+@@ sflquiz | 04 Authentication | Which problem does U2F NOT solve?
+O: A leaked server database with all public keys
+O: Password database leaks
+O: *Malware on the client that steals session cookies
+O: Phishing with a look-alike domain
+WHY: Ele geçirilmiş istemci, giriş yapıldıktan sonra cookie veya token çalabilir. Sızan public key'ler ise saldırgana yaramaz.
+
+@@ sflquiz | 04 Authentication | What is the main difference between passkeys and U2F credentials?
+O: Passkeys are based on symmetric keys
+O: *Passkeys need no dedicated hardware and can be synced
+O: Passkeys are sent to the server as a password
+O: Passkeys are vulnerable to phishing
+WHY: Passkey'ler cihazda veya password manager'da durur; U2F tek bir donanıma bağlıdır.
+
+@@ sflquiz | 05 Web Security | What does "HTTP is stateless" mean?
+O: The server cannot store any data
+O: *There is no built-in notion of sessions between requests
+O: The server forgets its database content after every response
+O: Every request needs a new TCP port
+WHY: Oturumu cookie'ler sağlar.
+
+@@ sflquiz | 05 Web Security | When do two documents have the same origin?
+O: Same registrable domain
+O: Same IP address
+O: Same host, any port
+O: *Same protocol, host and port
+WHY: Üçü de birebir aynı olmalı. Registrable domain "site" kavramına aittir.
+
+@@ sflquiz | 05 Web Security | What does the cookie attribute HttpOnly do?
+O: The cookie is only sent over HTTP, not HTTPS
+O: *JavaScript cannot read the cookie
+O: The cookie is never sent cross-site
+O: The cookie is deleted after the session
+WHY: document.cookie erişimini engeller. Sadece HTTPS için Secure, cross-site için SameSite vardır.
+
+@@ sflquiz | 05 Web Security | With SameSite=Lax, when is a cookie sent cross-site?
+O: Never
+O: Always
+O: *On top-level navigations with safe methods, e.g., clicking a link
+O: On all POST requests submitted by a form, e.g., a bank transfer
+WHY: Strict hiç göndermez, None her zaman gönderir (Secure şartıyla).
+
+@@ sflquiz | 05 Web Security | What is the root cause of CSRF?
+O: User input is rendered without encoding
+O: *The browser attaches cookies automatically, even if another site triggers the request
+O: The attacker's script reads the session cookie and sends it to another server
+O: The SOP lets other sites read cookies
+WHY: Saldırgan cookie'yi okumaz, sadece tarayıcıya kullandırır.
+
+@@ sflquiz | 05 Web Security | Why can an attacker's site not simply read the anti-CSRF token?
+O: The token is encrypted with TLS
+O: The token is stored in an HttpOnly cookie
+O: *The Same-Origin Policy prevents reading the target's page
+O: The browser blocks every request to other origins completely
+WHY: İstek tetiklenebilir ama yanıtın içeriği başka origin'den okunamaz.
+
+@@ sflquiz | 05 Web Security | How should an anti-CSRF token NOT be generated?
+O: As a random value stored in a server-side table
+O: As a keyed HMAC of the session ID
+O: As a new random value per session
+O: *As a hash of the user ID
+WHY: Kullanıcı ID'si tahmin edilebilir, saldırgan hash'i kendisi hesaplar.
+
+@@ sflquiz | 05 Web Security | A script posted in a forum runs for everyone who opens the thread. What is this?
+O: Reflected XSS
+O: *Stored XSS
+O: CSRF
+O: Clickjacking
+WHY: Kod backend'de kalıcı duruyor. Reflected'da her kurban kötü niyetli bir URL açmalıdır.
+
+@@ sflquiz | 05 Web Security | Why does the Same-Origin Policy not stop XSS?
+O: The SOP only restricts requests that contain a cookie header
+O: XSS disables the SOP
+O: *The injected code runs in the origin of the vulnerable site
+O: Scripts are exempt from the SOP
+WHY: Tarayıcı için enjekte edilen kod sitenin kendi kodudur.
+
+@@ sflquiz | 05 Web Security | What is the proper fix for printing user input into an HTML page?
+O: Disable JavaScript in the browser
+O: *Encode the output, e.g., with htmlspecialchars()
+O: Remove the word "script" once
+O: Store the input in the database before printing it
+WHY: Tek seferlik filtreler aşılabilir; veritabanına kaydetmek de temizlemez (stored XSS). CSP ek bir katmandır.
+
+@@ sflquiz | 05 Web Security | Which attack is still possible although all cookies are HttpOnly and the site has an XSS hole?
+O: Reading cookies of other, unrelated websites
+O: Reading the cookie via document.cookie
+O: *Sending requests in the victim's name (XSS-based CSRF)
+O: Stealing the server's private TLS key
+WHY: Script aynı origin'de çalışır, anti-CSRF token'ını bile okuyabilir.
+
+@@ sflquiz | 05 Web Security | Why does the input 4123 OR 1=1 return all orders?
+O: It deletes the WHERE condition
+O: The input ends the query and starts a new one
+O: *The WHERE condition becomes true for every row
+O: It starts a second query
+WHY: 1=1 her satır için doğrudur, veri SQL kodu olarak yorumlanır.
+
+@@ sflquiz | 05 Web Security | The page shows neither results nor errors, but answers slower when a condition is true. Which SQLi is this?
+O: UNION-based
+O: Boolean-based blind
+O: *Time-based blind
+O: Stored
+WHY: Bilgi yanıt süresinden sızar. Boolean-based'de sayfa içeriği değişir.
+
+@@ sflquiz | 05 Web Security | What is the main defense against SQL injection?
+O: Escaping quotes by hand
+O: Filtering the keywords SELECT and UNION
+O: HttpOnly cookies
+O: *Prepared statements with bind variables
+WHY: Sorgunun yapısı girdiden bağımsız kalır. Elle temizlemek hataya açıktır.
+
+@@ sflquiz | 05 Web Security | Which header prevents clickjacking?
+O: Access-Control-Allow-Origin: *
+O: *Content-Security-Policy: frame-ancestors 'none'
+O: Content-Security-Policy: script-src 'self'
+O: Content-Type: text/html
+WHY: Sitenin iframe içine alınmasını yasaklar. Anti-CSRF token burada işe yaramaz.
+
+@@ sflquiz | 05 Web Security | Why is client-side validation in JavaScript not a security measure?
+O: The server cannot see which checks the browser has skipped, so it must trust them
+O: *The client can disable or bypass any client-side code
+O: It only works over HTTPS
+O: It violates the Same-Origin Policy
+WHY: Girdi sunucuda da mutlaka doğrulanmalı.
+
+@@ sflquiz | 06 System Security | Which rings do operating systems use in practice?
+O: All four, ring 0 to ring 3
+O: Ring 0 and ring 1
+O: *Ring 0 (kernel) and ring 3 (user)
+O: Only ring 0
+WHY: Ring 1 ve 2 driver'lar için düşünülmüştü, pratikte driver'lar da ring 0'da çalışır.
+
+@@ sflquiz | 06 System Security | Which register holds the system call number on Linux x64?
+O: rdi
+O: *rax
+O: rcx
+O: rip
+WHY: rax = numara; rdi, rsi, rdx = ilk argümanlar.
+
+@@ sflquiz | 06 System Security | Why is MOV to CR3 privileged?
+O: Otherwise, a process could halt the CPU until the next interrupt
+O: CR3 contains the stack pointer
+O: *Otherwise, a process could install its own page table
+O: Otherwise, system calls would be slower
+WHY: CR3 page table'ın kökünü gösterir. Süreç izolasyonu buna dayanır.
+
+@@ sflquiz | 06 System Security | What does the U/S bit in a page table entry control?
+O: Whether the page is present in physical memory
+O: Whether the page can be written
+O: Whether the page can be executed
+O: *Whether user-mode code may access the page
+WHY: P = mevcut, R/W = yazılabilir, NX = çalıştırılamaz.
+
+@@ sflquiz | 06 System Security | What does SMEP prevent?
+O: User code from reading kernel pages
+O: *The kernel from executing user pages
+O: The kernel from reading user pages
+O: Writable pages from being executed
+WHY: E = Execution. Kernel'in user sayfalarına erişimini SMAP engeller; son şık W^X'tir.
+
+@@ sflquiz | 06 System Security | ACL or capability: what is stored per object?
+O: *An ACL
+O: A capability
+O: Both
+O: Neither
+WHY: ACL = matrisin sütunu (nesne başına). Capability = satırı (domain başına).
+
+@@ sflquiz | 06 System Security | What does the SUID bit do?
+O: The file can only be deleted by its owner
+O: *The process runs with the privileges of the file's owner
+O: The process always runs as root
+O: The process runs with the privileges of the user's group
+WHY: Sahibi root ise root yetkisi gelir, yani "always root" değil. İlk şık sticky bit'tir.
+
+@@ sflquiz | 06 System Security | Which advantage do Linux capabilities have over SUID root?
+O: The program can give its privileges to any other process
+O: They disable all permission checks
+O: *The program gets only the specific privileges it needs
+O: They replace file permissions completely
+WHY: Least privilege: örneğin web sunucusuna sadece CAP_NET_BIND_SERVICE.
+
+@@ sflquiz | 06 System Security | What characterizes Mandatory Access Control (MAC)?
+O: Owners decide who may access their files
+O: Every user is an administrator
+O: *Only administrators can change the policies
+O: Access is decided randomly
+WHY: SELinux ve AppArmor MAC'tir. Klasik UNIX izinleri DAC'tir.
+
+@@ sflquiz | 06 System Security | What does seccomp restrict?
+O: The memory a process may allocate
+O: *The system calls a process may perform
+O: The view on other processes
+O: The root directory
+WHY: Görünümü namespaces, kök dizini chroot sınırlar.
+
+@@ sflquiz | 06 System Security | Why is chroot not a strong security feature?
+O: It limits only system calls, not the files a process can see
+O: It is too slow
+O: It needs virtualization
+O: *Root users and previously opened file descriptors allow an escape
+WHY: Sadece görünen kök dizini değiştirir, gerçek bir izolasyon değildir.
+
+@@ sflquiz | 06 System Security | What distinguishes a covert channel from a side channel?
+O: Covert channels only exist over a network
+O: *In a covert channel, the sender leaks intentionally
+O: Side channels need two cooperating processes
+O: There is no difference
+WHY: Side channel'da kurban farkında olmadan sızdırır.
+
+@@ sflquiz | 06 System Security | Flush+Reload: accessing F after waiting is fast. What does this mean?
+O: A did not use F
+O: B has no access to F
+O: *A used F in the meantime
+O: The cache is disabled
+WHY: B, F'yi cache'ten atmıştı. Hızlıysa A tekrar cache'e getirmiştir.
+
+@@ sflquiz | 06 System Security | What makes transient execution attacks possible?
+O: Registers with wrong results keep their values after the rollback
+O: The kernel does not check permissions
+O: *Microarchitectural state such as the cache is not rolled back
+O: The page table is stored in user memory
+WHY: Sonuçlar geri alınır ama cache'teki iz kalır ve Flush+Reload ile okunur.
+
+@@ sflquiz | 06 System Security | What is the mitigation against Meltdown?
+O: Stack canaries
+O: *Kernel Page-Table Isolation (KPTI)
+O: Index masking and retpoline
+O: Seccomp
+WHY: Kernel, user modundaki page table'da artık eşlenmez. Index masking ve retpoline Spectre'ye karşıdır.
+
+@@ sflquiz | 06 System Security | Which statement about Spectre is correct?
+O: It only affects Intel CPUs
+O: It reads kernel memory by ignoring the NX bit
+O: It lets the attacker's own code read kernel memory directly
+O: *It tricks the victim's own code into speculatively leaking secrets
+WHY: Neredeyse tüm modern CPU'lar etkilenir. KPTI Meltdown içindir.
+
+@@ sflquiz | 07 Assembly | Which bits does the register ah address?
+O: Bits 0-7 of rax
+O: *Bits 8-15 of rax
+O: Bits 0-15 of rax
+O: Bits 32-63 of rax
+WHY: al = 0-7, ah = 8-15, ax = 0-15, eax = 0-31.
+
+@@ sflquiz | 07 Assembly | What does `mov eax, ebx` do in Intel notation?
+O: Copies eax into ebx
+O: Swaps both registers
+O: *Copies ebx into eax
+O: Loads the value at address ebx
+WHY: Intel: önce hedef, sonra kaynak. Adresten okumak için [ebx] gerekir.
+
+@@ sflquiz | 07 Assembly | Which instruction is invalid?
+O: `mov rax, [rbx]`
+O: `mov [rax], rbx`
+O: `lea rax, [rbx]`
+O: *`mov [rax], [rbx]`
+WHY: Bir komutta tek bellek erişimine izin vardır.
+
+@@ sflquiz | 07 Assembly | What is the difference between lea and mov with a memory operand?
+O: lea is the signed version of mov
+O: *lea only computes the address and does not access memory
+O: lea writes to memory, mov reads
+O: lea loads the value and afterwards increments the address
+WHY: mov adresteki değeri yükler. İkisi de flag değiştirmez.
+
+@@ sflquiz | 07 Assembly | rbx = 0x1000, rcx = 2. Which address is `[rbx + rcx*8 + 0x20]`?
+O: 0x1022
+O: 0x1028
+O: *0x1030
+O: 0x1036
+WHY: 0x1000 + 2·8 (= 0x10) + 0x20 = 0x1030.
+
+@@ sflquiz | 07 Assembly | How is 0x11223344 stored in memory on x64 (lowest address first)?
+O: 11 22 33 44
+O: *44 33 22 11
+O: 22 11 44 33
+O: 33 44 11 22
+WHY: x64 little endian'dır: en düşük anlamlı byte önce gelir.
+
+@@ sflquiz | 07 Assembly | What does `cmp x, y` do?
+O: Stores x - y in x
+O: Jumps if x equals y
+O: *Computes x - y and only sets the flags
+O: Computes x & y and only sets the flags
+WHY: Operandlar değişmez. x & y hesaplayan komut test'tir.
+
+@@ sflquiz | 07 Assembly | Which jump is used for an unsigned "greater than"?
+O: jg
+O: jl
+O: jne
+O: *ja
+WHY: above/below = unsigned, greater/less = signed.
+
+@@ sflquiz | 07 Assembly | What does `xor rax, rax` do?
+O: Inverts all bits of rax
+O: *Sets rax to 0
+O: Leaves rax unchanged
+O: Sets rax to -1
+WHY: Bir değerin kendisiyle XOR'u 0'dır. Bitleri çeviren komut not'tur.
+
+@@ sflquiz | 07 Assembly | Why is the Von Neumann architecture a security problem?
+O: Data and instructions use separate memories that cannot protect each other
+O: It only supports RISC
+O: *Data and instructions share the same memory, so data may be executed as code
+O: It stores all data unencrypted on disk
+WHY: Code injection saldırılarının temelinde bu yatar.
+
+@@ sflquiz | 07 Assembly | What is the difference between `si` and `ni` in gdb?
+O: si runs to the next breakpoint, ni to the end
+O: si shows the stack, ni shows the registers
+O: *si follows a call into the function, ni steps over it
+O: They are identical
+WHY: İkisi de tek komut yürütür, fark call komutunda ortaya çıkar.
+
+@@ sflquiz | 07 Assembly | An overflow changes the variable auth_success next to a buffer. What kind of attack is this?
+O: Code injection
+O: Code reuse
+O: *Data-only attack
+O: Side-channel attack
+WHY: Yeni kod eklenmez, kontrol akışı ele geçirilmez; sadece veri değişir.
+
+@@ sflquiz | 08 Function Calls | What happens to rsp on `push rax`?
+O: It increases by 8
+O: *It decreases by 8
+O: It stays the same
+O: It is set to rax
+WHY: Stack düşük adreslere doğru büyür.
+
+@@ sflquiz | 08 Function Calls | What does `call fun` push onto the stack?
+O: The address of fun
+O: The address of the call instruction
+O: All function arguments
+O: *The address of the next instruction
+WHY: Return address. Eski rbp'yi prologue kaydeder.
+
+@@ sflquiz | 08 Function Calls | In which registers are the first two arguments passed on Linux x64?
+O: rax, rbx
+O: rcx, rdx
+O: *rdi, rsi
+O: rbp, rsp
+WHY: Sıra: rdi, rsi, rdx, rcx, r8, r9. Microsoft x64'te rcx, rdx ile başlar.
+
+@@ sflquiz | 08 Function Calls | What is located at [rbp+8] in a stack frame?
+O: The saved rbp
+O: *The return address
+O: The first local variable
+O: The first function argument
+WHY: [rbp] = saved rbp, [rbp-8] = lokal değişken, [rbp+16] = varsa 7. parametre.
+
+@@ sflquiz | 08 Function Calls | What is the correct function prologue?
+O: `mov rsp, rbp; pop rbp; ret`
+O: `mov rbp, rsp; push rbp; sub rsp, N`
+O: *`push rbp; mov rbp, rsp; sub rsp, N`
+O: `sub rsp, N; push rbp; call rbp`
+WHY: Önce eski rbp kaydedilir, sonra yeni frame kurulur. İlk şık epilogue'dur.
+
+@@ sflquiz | 08 Function Calls | Which register is callee-saved on Linux x64?
+O: rax
+O: rcx
+O: rdi
+O: *rbx
+WHY: Callee-saved: rbx, rbp, rsp, r12-r15.
+
+@@ sflquiz | 08 Function Calls | Why can a buffer overflow reach the saved rip?
+O: Buffers are stored in the code section
+O: *Buffers are written towards higher addresses, where the saved rip lies
+O: The stack grows towards higher addresses
+O: Buffers are written towards lower addresses, where the saved rip lies
+WHY: Stack aşağı büyür, buffer'a yazma ise yukarı doğru ilerler.
+
+@@ sflquiz | 08 Function Calls | Why is `strcpy` dangerous?
+O: It does not copy the NULL byte
+O: It stops at the size of dst without any error message
+O: *It copies src completely, even if dst is smaller
+O: It executes the copied string
+WHY: Sınır kontrolü yoktur. memcpy ve gets de hedefin boyutunu bilmez.
+
+@@ sflquiz | 08 Function Calls | `char buf[32]` lies directly below the saved rbp (no padding). How many bytes come before the saved rip?
+O: 32
+O: 36
+O: *40
+O: 48
+WHY: 32 (buffer) + 8 (saved rbp) = 40.
+
+@@ sflquiz | 09 Code Injection & Reuse | What is shellcode?
+O: A script that starts the operating system
+O: *Attacker-controlled code executed after a memory corruption attack
+O: Existing library code that is reused by overwriting a return address
+O: A defense against buffer overflows
+WHY: Exploit'in payload'udur. Adı shell'den gelir ama başka amaçları da olabilir.
+
+@@ sflquiz | 09 Code Injection & Reuse | What is a NOP sled good for?
+O: It hides the shellcode from the user
+O: It disables the NX bit
+O: The shellcode can be executed although the stack has the NX bit
+O: *The exact address of the shellcode does not have to be known
+WHY: Sled'in herhangi bir yerine atlamak yeterlidir, yürütme shellcode'a kayar.
+
+@@ sflquiz | 09 Code Injection & Reuse | Which defense stops classical shellcode on the stack?
+O: Lazy binding
+O: *A non-executable stack (NX)
+O: Frame pointer omission
+O: Little endian
+WHY: Enjekte edilen veri çalıştırılamaz. Code reuse'u ise NX durdurmaz.
+
+@@ sflquiz | 09 Code Injection & Reuse | What is a ROP gadget?
+O: A complete libc function
+O: A longer piece of injected code that starts with nop
+O: *A short piece of existing code that ends in ret
+O: An injected piece of shellcode
+WHY: ret bir sonraki gadget'a götürür, böylece zincir oluşur.
+
+@@ sflquiz | 09 Code Injection & Reuse | Why is return-to-libc harder on x64 than on 32-bit x86?
+O: The return address is kept in a register, not on the stack
+O: *The first parameters are passed in registers, not on the stack
+O: The stack grows upwards on x64
+O: ret does not exist on x64
+WHY: Stack overflow'u register'ları doğrudan kontrol etmez.
+
+@@ sflquiz | 09 Code Injection & Reuse | Why do unaligned gadgets exist on x86?
+O: The compiler inserts them on purpose
+O: Instructions all have the same length, so any address is a valid start address
+O: All instructions are 4 bytes long
+O: *Instructions have variable lengths, so execution can start in the middle of one
+WHY: Sabit uzunluk (4 byte) RISC'e özgüdür.
+
+@@ sflquiz | 10 Exploitation Defenses | Where is a stack canary placed?
+O: At the beginning of the code section
+O: Between the saved rip and the caller's stack frame
+O: *Between the local variables and the saved rbp/rip
+O: In the Global Offset Table
+WHY: Kesintisiz bir overflow rip'e varmadan önce canary'yi ezmek zorundadır.
+
+@@ sflquiz | 10 Exploitation Defenses | Against what do canaries NOT protect?
+O: A long input to gets()
+O: A contiguous overflow of a local buffer
+O: String-based overflows
+O: *A write to a freely chosen address
+WHY: Canary'ye dokunmadan doğrudan rip'e yazılabilir. Canary değeri sızarsa da koruma biter.
+
+@@ sflquiz | 10 Exploitation Defenses | Why does a gcc canary contain a zero byte?
+O: To save memory
+O: *String functions stop at zero bytes
+O: To mark the end of the stack
+O: Zero bytes are faster to compare
+WHY: strcpy gibi fonksiyonlar canary'yi doğru değerle yazıp devam edemez.
+
+@@ sflquiz | 10 Exploitation Defenses | What does ASLR randomize?
+O: The order of instructions in a function
+O: The offsets between the functions within a library
+O: *The base addresses of code, stack, heap and libraries
+O: The contents of the registers
+WHY: Kütüphanenin içi karıştırılmaz, yalnızca taban adresi değişir.
+
+@@ sflquiz | 10 Exploitation Defenses | Why is one leaked libc address enough to defeat ASLR for libc?
+O: libc is never randomized
+O: The address contains the canary
+O: ASLR switches itself off after a leak
+O: *Offsets within a library are fixed
+WHY: Sızan adresten taban adresi, oradan da tüm fonksiyonlar hesaplanır.
+
+@@ sflquiz | 10 Exploitation Defenses | What does Full RELRO do?
+O: It resolves each GOT entry only upon its first use
+O: *It makes the GOT read-only after eager binding
+O: It removes the PLT from the program
+O: It encrypts function pointers
+WHY: GOT'taki fonksiyon pointer'ları artık değiştirilemez. Bedeli daha uzun yükleme süresi.
+
+@@ sflquiz | 10 Exploitation Defenses | What is lazy binding?
+O: The stack is only allocated when needed
+O: Libraries are loaded from disk after the program has ended
+O: *Addresses of external functions are resolved on first use
+O: All addresses are resolved at load time
+WHY: GOT yazılabilir kalmak zorunda olduğu için daha az güvenlidir. Son şık eager binding'dir.
+
+@@ sflquiz | 10 Exploitation Defenses | What does a shadow stack protect?
+O: Indirect calls
+O: *Return addresses
+O: Local variables
+O: The heap
+WHY: Backward CFI: return address ikinci bir yerde de saklanır ve karşılaştırılır.
+
+@@ sflquiz | 10 Exploitation Defenses | What does forward CFI restrict?
+O: Returns to the caller
+O: Return addresses saved on the stack
+O: The number of system calls
+O: *Targets of indirect calls and jumps
+WHY: Örneğin Intel IBT: hedefte endbr olmalı. Return'leri backward CFI korur.
+
+@@ sflquiz | 10 Exploitation Defenses | Why does ASLR require position-independent code?
+O: The code must not contain any function calls
+O: PIC contains no ret instructions
+O: *The code must run correctly at any address
+O: PIC is always encrypted
+WHY: Modüllerin adresi her çalıştırmada değişebilir, çağrılar rip'e göre kodlanır.

@@ -1,6 +1,6 @@
 import json,pathlib,re,sys
 d=pathlib.Path(sys.argv[1])
-cards="\n".join((d/"content"/f"{n}.txt").read_text() for n in ["job","alt","code","arch","cyber","quiz"])
+cards="\n".join((d/"content"/f"{n}.txt").read_text() for n in ["job","alt","code","arch","cyber","quiz","sflquiz"])
 # Tez bölümü JSON'dan gelir: frage -> başlık, antwort -> A, merksatz -> SAY, typ -> TAG
 # tez = eski plan, tez2 = güncel plan (Gespräch 03.12.2026)
 for sec,fn in (("tez2","tez2.json"),("tez","tez.json")):
@@ -16,6 +16,7 @@ A: SFL dersinin (Sicherheit: Fragen und Lösungsansätze) bütün soru-cevaplar�
 - **📇 Kart modu:** Önce cevabı kendin söyle, sonra aç. Bilemediklerine “↻ Tekrar” de; 1, 3 ve 7 gün sonra tekrar gelir.
 - `[+]` = slaytta yazmıyor, sonradan eklenen açıklama ya da düzeltme.
 - `⊕` = XOR, `|` = art arda ekleme (concatenation).
+- **📝 Rastgele test:** Üstteki sarı butondan; tüm dersten ya da tek bölümden çoktan seçmeli sorular.
 - Karttaki Q numarası, not dosyasındaki soru numarasıdır.
 """
 ch=sub=q=None; n=0

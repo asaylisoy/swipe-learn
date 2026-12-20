@@ -124,6 +124,7 @@ textarea.mine{font-size:16px}
 #test .go{width:100%;border-radius:12px;padding:12px;font-size:15px;font-weight:700;border:0;background:var(--alt);color:#1a1405;cursor:pointer;margin-top:6px}
 #test .go:disabled{opacity:.35}
 #test .go.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+#test select{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:16px;margin-top:12px}
 #test .cnt{display:flex;gap:8px;margin:14px 0}
 #test .cnt button{flex:1}
 #test .score{font-size:44px;font-weight:800;text-align:center;margin:10px 0 0}
@@ -180,7 +181,7 @@ textarea.mine{font-size:16px}
     <h3>Ayarlar</h3>
     <p><b>Telefona ekle:</b> Sayfayı telefonda aç, tarayıcı menüsünden “Ana ekrana ekle”. İlerlemen bu cihazda saklanır.</p>
     <p><b>Modlar:</b> 🎬 Reels = her şey açık, kaydır-oku. 📇 Kart = önce sadece soru; kendini test et, sonra cevabı aç. “↻ Tekrar” dediklerin “Tekrar listem” filtresinde toplanır.</p>
-    <p><b>📝 Rastgele test:</b> “🇩🇪 Mülakat (Alternatif)” sekmesindeki sarı butondan. Yanlış yaptığın sorular sonraki testlerde daha sık gelir.</p>
+    <p><b>📝 Rastgele test:</b> “🔐 SFL” ve “🇩🇪 Mülakat (Alternatif)” sekmelerindeki sarı butondan; istersen tek bir konu seç. Yanlış yaptığın sorular sonraki testlerde daha sık gelir.</p>
     <p><b>📅 Aralıklı tekrar:</b> “↻ Tekrar” dediğin kart ertesi gün “Bugün tekrar”a düşer. O gün “✓ Biliyorum” dersen 3 gün, sonra 7 gün sonra tekrar gelir; üçünü de bilirsen “Bildiklerim”e geçer. Bilemezsen başa (1 gün) döner.</p>
     <p><b>☁️ Not senkronu (Mac ↔ iPhone):</b> Kartlardaki “📝 Notum” kutularına yazdıkların GitHub hesabındaki gizli bir Gist'te saklanır; her cihazda bir kez token yapıştırman yeter. Durum: <b id="syncState">kapalı</b></p>
     <input id="tok" type="password" placeholder="GitHub token (ghp_…) — sadece “gist” izni" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -226,8 +227,8 @@ function parse(raw){
 function store(k, v){ try{ if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
 let base = parse(document.getElementById("cards").textContent);
 // "quiz" blokları kart değil, rastgele testin soru bankası
-const bank = base.filter(function(c){ return c.s === "quiz" && c.O.length >= 2; });
-base = base.filter(function(c){ return c.s !== "quiz"; });
+const banks = {alt:base.filter(function(c){ return c.s === "quiz" && c.O.length >= 2; }), sfl:base.filter(function(c){ return c.s === "sflquiz" && c.O.length >= 2; })};
+base = base.filter(function(c){ return c.s !== "quiz" && c.s !== "sflquiz"; });
 let extra = store("ko-extra") || [];
 let notes = store("ko-notes") || {};
 let st = store("ko-state") || {known:{}, rev:{}, seen:{}, sec:"job", mode:"reels"};
@@ -310,7 +311,7 @@ function progress(){
   const bar = document.getElementById("dueBar");
   bar.textContent = "📅 Bugün " + n + " kart tekrarını bekliyor — başla →";
   bar.classList.toggle("on", n > 0 && filtSel.value !== "due");
-  document.getElementById("testBar").classList.toggle("on", st.sec === "alt" && bank.length > 0);
+  document.getElementById("testBar").classList.toggle("on", !!banks[st.sec] && banks[st.sec].length > 0);
 }
 let tt = null;
 function toast(t){ const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ el.classList.remove("on"); }, 1600); }
@@ -483,10 +484,12 @@ document.getElementById("resetBtn").onclick = function(){ st.known = {}; st.rev 
 const testEl = document.getElementById("test"), testIn = document.getElementById("testIn");
 let qstats = store("ko-qstats") || {}, T = null;
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-function qkey(q){ return "quiz::" + q.q; }
+function qkey(q){ return q.s + "::" + q.q; }
+let tSec = "alt", tTopic = "";
+function testPool(){ return banks[tSec].filter(function(q){ return !tTopic || q.t === tTopic; }); }
 function pick(n){
   // daha önce yanlış yapılan sorular daha ağır basar
-  const pool = bank.slice(), out = [];
+  const pool = testPool(), out = [];
   while (out.length < n && pool.length){
     const w = pool.map(function(q){ const s = qstats[qkey(q)] || {w:0, r:0}; return 1 + 2 * Math.max(0, s.w - s.r); });
     let r = Math.random() * w.reduce(function(a, b){ return a + b; }, 0), i = 0;
@@ -498,11 +501,16 @@ function pick(n){
   });
 }
 function testStart(){
-  const hist = store("ko-tests") || [];
+  const hist = (store("ko-tests") || []).filter(function(h){ return (h.s || "alt") === tSec; });
+  const n0 = testPool().length, topics = [];
+  banks[tSec].forEach(function(q){ if (topics.indexOf(q.t) < 0) topics.push(q.t); });
+  const sizes = [10, 20, 30].map(function(n){ return Math.min(n, n0); }).filter(function(n, i, a){ return a.indexOf(n) === i; });
+  const main = sizes.indexOf(20) >= 0 ? 20 : sizes[sizes.length - 1];
   testIn.innerHTML = '<div class="top"><b style="color:var(--tx);font-size:16px">📝 Rastgele test</b><span class="sp"></span><button class="ib" data-a="close">✕</button></div>'
-    + '<p class="muted">Soru bankasında <b>' + bank.length + '</b> soru var. Her test rastgele seçer, seçenek sırası da karışır. Cevaplar en sonda gösterilir; daha önce yanlış yaptıkların daha sık gelir.</p>'
-    + '<div class="cnt">' + [10, 20, 30].map(function(n){ return '<button class="go' + (n === 20 ? '' : ' sec') + '" data-a="start" data-n="' + n + '">' + Math.min(n, bank.length) + ' soru</button>'; }).join("") + '</div>'
-    + (hist.length ? '<div class="hist"><b>Son testlerin</b><br>' + hist.slice(-5).reverse().map(function(h){ return esc(h.d) + ' — ' + h.ok + '/' + h.n + ' (%' + Math.round(h.ok / h.n * 100) + ')'; }).join("<br>") + '</div>' : '');
+    + '<p class="muted">Soru bankasında <b>' + banks[tSec].length + '</b> soru var. Her test rastgele seçer, seçenek sırası da karışır. Cevaplar en sonda gösterilir; daha önce yanlış yaptıkların daha sık gelir.</p>'
+    + '<select id="tTopic"><option value="">Tüm konular (' + banks[tSec].length + ')</option>' + topics.map(function(t){ return '<option value="' + esc(t) + '"' + (t === tTopic ? ' selected' : '') + '>' + esc(t) + ' (' + banks[tSec].filter(function(q){ return q.t === t; }).length + ')</option>'; }).join("") + '</select>'
+    + '<div class="cnt">' + sizes.map(function(n){ return '<button class="go' + (n === main ? '' : ' sec') + '" data-a="start" data-n="' + n + '">' + n + ' soru</button>'; }).join("") + '</div>'
+    + (hist.length ? '<div class="hist"><b>Son testlerin</b><br>' + hist.slice(-5).reverse().map(function(h){ return esc(h.d) + ' — ' + h.ok + '/' + h.n + ' (%' + Math.round(h.ok / h.n * 100) + ')' + (h.t ? ' · ' + esc(h.t) : ''); }).join("<br>") + '</div>' : '');
   testEl.classList.add("on"); testEl.scrollTop = 0;
 }
 function testQ(){
@@ -521,7 +529,7 @@ function testEnd(){
     const s = qstats[k] || {w:0, r:0}; if (good){ ok++; s.r++; right.push(it); } else { s.w++; wrong.push(it); } qstats[k] = s;
   });
   store("ko-qstats", qstats);
-  const hist = store("ko-tests") || []; hist.push({d:new Date().toLocaleDateString("tr-TR"), ok:ok, n:T.items.length}); store("ko-tests", hist.slice(-30));
+  const hist = store("ko-tests") || []; hist.push({d:new Date().toLocaleDateString("tr-TR"), ok:ok, n:T.items.length, s:tSec, t:tTopic}); store("ko-tests", hist.slice(-30));
   const row = function(it, showPick){
     const corr = it.opts.filter(function(o){ return o.ok; })[0];
     return '<div class="res"><p><b>' + inline(it.q.q) + '</b></p>'
@@ -546,7 +554,8 @@ testEl.addEventListener("click", function(e){
   else if (a === "opt"){ T.items[T.i].pick = +b.dataset.k; testQ(); }
   else if (a === "next"){ if (T.items[T.i].pick < 0) return; if (T.i < T.items.length - 1){ T.i++; testQ(); } else testEnd(); }
 });
-document.getElementById("testBar").onclick = testStart;
+document.getElementById("testBar").onclick = function(){ tSec = st.sec; tTopic = ""; testStart(); };
+testEl.addEventListener("change", function(e){ if (e.target.id === "tTopic"){ tTopic = e.target.value; testStart(); } });
 rebuild(); fillTopics(); render();
 if (sync && sync.gist) syncNow();
 })();

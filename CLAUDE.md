@@ -11,6 +11,7 @@ template.html        UI (tek dosya: HTML + CSS + vanilla JS, framework yok)
 content/job.txt      Bölüm 1: Werkstudent & mülakat (Java, Python, SQL, Git, kodlama mülakatı, şirket/domain)
 content/alt.txt      Bölüm 1-Alt: “🇩🇪 Mülakat (Alternatif)” — başka kaynaktan Java mülakat listesi; Almanca sözlü soru-cevap + okunacak kod çözümleri
 content/quiz.txt     Rastgele testin soru bankası (kart olarak görünmez; alt sekmesindeki “📝 Rastgele test”)
+content/sflquiz.txt  SFL sekmesindeki rastgele testin soru bankası (İngilizce soru, Türkçe WHY; konu = bölüm, testte konu seçilebilir)
 content/tez.json     Bölüm “🎓 Tez” — kaynak ~/Desktop/tez_ortak/tez_reels_karten*.json (Almanca); build.py JSON'u karta çevirir (frage→başlık, antwort→A, merksatz→SAY “Merksatz”, typ→TAG)
 content/tez2.json    Bölüm “🎓 Tez · Güncel” (bölüm anahtarı `tez2`, id tez-107…) — kaynak ~/Desktop/tez_ortak/LERNKARTEN_GESPRAECH_2026-12-03.md; eski `tez` sekmesi “Tez (eski plan)” olarak duruyor
 sfl_karteikarten.md  Bölüm “🔐 SFL” (ders: Sicherheit – Fragen und Lösungsansätze, İngilizce) — build.py doğrudan bu dosyayı okur: `# NN Bölüm`, `### Alt başlık`, tek satırlık `**Qn:**` / `**An:**`. Dosyayı güncelle + push = uygulama güncel
@@ -48,9 +49,9 @@ Python çözümü (katlanır)
 - `code` bölümünde problem metni (A) her modda açık görünür; altında kullanıcının kendi yaklaşımını yazdığı bir kutu var (localStorage `ko-notes`).
 - Yeni kod sorusu eklerken: A = kendi cümlelerinle problem + örnek, HINT = yaklaşımı ele vermeden yön göster, SOL/PY = çalışan çözüm, EX = karmaşıklık + gerçek hayattaki karşılığı. **Her çözümü örneklerle gerçekten çalıştırıp doğrula.**
 - `alt` bölümü: başlık = Almanca mülakat sorusu, `A` = ~30 sn'lik sade Almanca (B1) ezber cevabı, `EX` = Türkçe “**Ne zaman:** / **Neden:** / **Gerçek hayat:**” satırları. Kod kartlarında (konu `Kod · …`) `A` görev, `CODE` çözüm (sadece top-level tipler, gevşek metot yok), `NOTE:` “önemli satırların mantığı” maddeleri. Yeni kod kartı ekleyince `scripts/verify_java.py` içindeki TESTS'e test ekle.
-- `quiz.txt` formatı: `@@ quiz | Konu | Almanca soru`, 4 adet `O: şık` (doğru olanın başında `*`), `WHY: Türkçe açıklama`.
+- `quiz.txt` formatı: `@@ quiz | Konu | Almanca soru`, 4 adet `O: şık` (doğru olanın başında `*`), `WHY: Türkçe açıklama`. `sflquiz.txt` aynı format, `@@ sflquiz | NN Bölüm | soru`. Doğru şık belirgin şekilde en uzun olmasın.
 - Konu adı `NN Bölüm · Alt başlık` biçimindeyse konu menüsünde bölümün tamamı da seçilebilir (“(tümü)”).
-- `bölüm` ∈ `job | alt | sfl | code | arch | cyber | tez | tez2` (+ `quiz` soru bankası). `tez`/`tez2` kartları .txt'de değil, `content/tez.json` / `content/tez2.json`'da. Kart kimliği = bölüm + başlık → başlığı değiştirmek kullanıcının ilerlemesini sıfırlar; gerekmedikçe değiştirme.
+- `bölüm` ∈ `job | alt | sfl | code | arch | cyber | tez | tez2` (+ `quiz`, `sflquiz` soru bankaları). `tez`/`tez2` kartları .txt'de değil, `content/tez.json` / `content/tez2.json`'da. Kart kimliği = bölüm + başlık → başlığı değiştirmek kullanıcının ilerlemesini sıfırlar; gerekmedikçe değiştirme.
 - Uygulama içi “Kart içe aktar” JSON formatı: `[{"s":"cyber","t":"Konu","q":"Başlık","A":"...","EX":"...","CODE":"...","SAY":"..."}]`
 
 ## İçerik kuralları
