@@ -13,6 +13,7 @@ content/alt.txt      Bölüm 1-Alt: “🇩🇪 Mülakat (Alternatif)” — ba�
 content/quiz.txt     Rastgele testin soru bankası (kart olarak görünmez; alt sekmesindeki “📝 Rastgele test”)
 content/tez.json     Bölüm “🎓 Tez” — kaynak ~/Desktop/tez_ortak/tez_reels_karten*.json (Almanca); build.py JSON'u karta çevirir (frage→başlık, antwort→A, merksatz→SAY “Merksatz”, typ→TAG)
 content/tez2.json    Bölüm “🎓 Tez · Güncel” (bölüm anahtarı `tez2`, id tez-107…) — kaynak ~/Desktop/tez_ortak/LERNKARTEN_GESPRAECH_2026-12-03.md; eski `tez` sekmesi “Tez (eski plan)” olarak duruyor
+sfl_karteikarten.md  Bölüm “🔐 SFL” (ders: Sicherheit – Fragen und Lösungsansätze, İngilizce) — build.py doğrudan bu dosyayı okur: `# NN Bölüm`, `### Alt başlık`, tek satırlık `**Qn:**` / `**An:**`. Dosyayı güncelle + push = uygulama güncel
 content/code.txt     Bölüm 1b: Kod Pratiği — LeetCode Easy soruları + sektörden mini görevler (ipucu + Java/Python çözüm)
 content/arch.txt     Bölüm 2: SOLID, design patterns, mimari türleri, sistem tasarımı
 content/cyber.txt    Bölüm 3: siber güvenlik temelleri (kavram + savunma + kariyer)
@@ -48,7 +49,8 @@ Python çözümü (katlanır)
 - Yeni kod sorusu eklerken: A = kendi cümlelerinle problem + örnek, HINT = yaklaşımı ele vermeden yön göster, SOL/PY = çalışan çözüm, EX = karmaşıklık + gerçek hayattaki karşılığı. **Her çözümü örneklerle gerçekten çalıştırıp doğrula.**
 - `alt` bölümü: başlık = Almanca mülakat sorusu, `A` = ~30 sn'lik sade Almanca (B1) ezber cevabı, `EX` = Türkçe “**Ne zaman:** / **Neden:** / **Gerçek hayat:**” satırları. Kod kartlarında (konu `Kod · …`) `A` görev, `CODE` çözüm (sadece top-level tipler, gevşek metot yok), `NOTE:` “önemli satırların mantığı” maddeleri. Yeni kod kartı ekleyince `scripts/verify_java.py` içindeki TESTS'e test ekle.
 - `quiz.txt` formatı: `@@ quiz | Konu | Almanca soru`, 4 adet `O: şık` (doğru olanın başında `*`), `WHY: Türkçe açıklama`.
-- `bölüm` ∈ `job | alt | code | arch | cyber | tez` (+ `quiz` soru bankası). `tez`/`tez2` kartları .txt'de değil, `content/tez.json` / `content/tez2.json`'da. Kart kimliği = bölüm + başlık → başlığı değiştirmek kullanıcının ilerlemesini sıfırlar; gerekmedikçe değiştirme.
+- Konu adı `NN Bölüm · Alt başlık` biçimindeyse konu menüsünde bölümün tamamı da seçilebilir (“(tümü)”).
+- `bölüm` ∈ `job | alt | sfl | code | arch | cyber | tez | tez2` (+ `quiz` soru bankası). `tez`/`tez2` kartları .txt'de değil, `content/tez.json` / `content/tez2.json`'da. Kart kimliği = bölüm + başlık → başlığı değiştirmek kullanıcının ilerlemesini sıfırlar; gerekmedikçe değiştirme.
 - Uygulama içi “Kart içe aktar” JSON formatı: `[{"s":"cyber","t":"Konu","q":"Başlık","A":"...","EX":"...","CODE":"...","SAY":"..."}]`
 
 ## İçerik kuralları
@@ -94,8 +96,8 @@ Otomatik altyazı hatalıdır (özellikle araç isimleri, komutlar). Terimleri b
 - [ ] Kod Pratiği: NeetCode 150'nin Arrays & Hashing, Two Pointers, Stack, Binary Search bölümlerindeki Easy'leri tamamla; birkaç kolay Medium ekle
 - [ ] Bölüm 3'e: transkript pipeline'ı ile 11 videonun kartları
 - [ ] Bölüm 3 (cyber) ve Bölüm 2 (arch) kartlarını zenginleştir (job bölümündeki gibi "temel ama mutlaka bilinmeli" eksik taraması)
-- [ ] Yeni bölüm: tez konusu (kullanıcı araştırıp yazacak; içerik ondan gelecek)
-- [ ] Yeni bölüm: son ders (kullanıcı slaytları atacak; slaytlardan bilgi çekip aynı kart formatında hazırla)
+- [x] Yeni bölüm: tez konusu (kullanıcı araştırıp yazacak; içerik ondan gelecek)
+- [x] Yeni bölüm: son ders → SFL (kullanıcı slaytları atacak; slaytlardan bilgi çekip aynı kart formatında hazırla)
   Not: yeni bölüm = template.html'de yeni sekme + SEC'e renk/isim + build.py'deki dosya listesine yeni .txt
 
 ## Kod kuralları
